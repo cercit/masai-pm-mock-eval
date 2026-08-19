@@ -36,566 +36,93 @@
   --skip-bg: #fff8e1;
   --skip-border: #f0c040;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1218;
-    --surface: #1a1f2b;
-    --navy: #c8d0e0;
-    --navy-light: #8a95ad;
-    --text: #e0e4ec;
-    --text-muted: #8a95ad;
-    --border: #2a3040;
-    --correct-bg: #152a1e;
-    --incorrect-bg: #2a1518;
-    --hover: #242a38;
-    --option-bg: #1e2330;
-    --option-selected: #1e2a42;
-    --option-border-selected: #5a8ad4;
-    --timer-bg: #141820;
-    --timer-text: #e0e4ec;
-    --section-tag: #1e2330;
-    --section-tag-text: #8a95ad;
-    --progress-track: #2a3040;
-    --progress-fill: #5a8ad4;
-    --input-bg: #1e2330;
-    --input-border: #2a3040;
-    --shadow: 0 1px 3px rgba(0,0,0,0.3);
-    --amber-light: #3a2e14;
-    --skip-bg: #2a2510;
-    --skip-border: #6a5520;
-  }
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1218;--surface:#1a1f2b;--navy:#c8d0e0;--navy-light:#8a95ad;--text:#e0e4ec;--text-muted:#8a95ad;--border:#2a3040;--correct-bg:#152a1e;--incorrect-bg:#2a1518;--hover:#242a38;--option-bg:#1e2330;--option-selected:#1e2a42;--option-border-selected:#5a8ad4;--timer-bg:#141820;--timer-text:#e0e4ec;--section-tag:#1e2330;--section-tag-text:#8a95ad;--progress-track:#2a3040;--progress-fill:#5a8ad4;--input-bg:#1e2330;--input-border:#2a3040;--shadow:0 1px 3px rgba(0,0,0,0.3);--amber-light:#3a2e14;--skip-bg:#2a2510;--skip-border:#6a5520;
+}}
+:root[data-theme="dark"]{
+  --bg:#0f1218;--surface:#1a1f2b;--navy:#c8d0e0;--navy-light:#8a95ad;--text:#e0e4ec;--text-muted:#8a95ad;--border:#2a3040;--correct-bg:#152a1e;--incorrect-bg:#2a1518;--hover:#242a38;--option-bg:#1e2330;--option-selected:#1e2a42;--option-border-selected:#5a8ad4;--timer-bg:#141820;--timer-text:#e0e4ec;--section-tag:#1e2330;--section-tag-text:#8a95ad;--progress-track:#2a3040;--progress-fill:#5a8ad4;--input-bg:#1e2330;--input-border:#2a3040;--shadow:0 1px 3px rgba(0,0,0,0.3);--amber-light:#3a2e14;--skip-bg:#2a2510;--skip-border:#6a5520;
 }
-:root[data-theme="dark"] {
-  --bg: #0f1218;
-  --surface: #1a1f2b;
-  --navy: #c8d0e0;
-  --navy-light: #8a95ad;
-  --text: #e0e4ec;
-  --text-muted: #8a95ad;
-  --border: #2a3040;
-  --correct-bg: #152a1e;
-  --incorrect-bg: #2a1518;
-  --hover: #242a38;
-  --option-bg: #1e2330;
-  --option-selected: #1e2a42;
-  --option-border-selected: #5a8ad4;
-  --timer-bg: #141820;
-  --timer-text: #e0e4ec;
-  --section-tag: #1e2330;
-  --section-tag-text: #8a95ad;
-  --progress-track: #2a3040;
-  --progress-fill: #5a8ad4;
-  --input-bg: #1e2330;
-  --input-border: #2a3040;
-  --shadow: 0 1px 3px rgba(0,0,0,0.3);
-  --amber-light: #3a2e14;
-  --skip-bg: #2a2510;
-  --skip-border: #6a5520;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
-  min-height: 100vh;
-}
-
-.timer-bar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--timer-bg);
-  color: var(--timer-text);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 24px;
-  border-bottom: 2px solid var(--amber);
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.timer-left {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.timer-clock {
-  font-family: 'Inter', monospace;
-  font-size: 1.35rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-}
-
-.timer-clock.warning { color: var(--amber); }
-.timer-clock.danger { color: var(--incorrect); animation: pulse 1s infinite; }
-
-@keyframes pulse { 50% { opacity: 0.6; } }
-
-.timer-label {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  opacity: 0.7;
-}
-
-.progress-info {
-  font-size: 0.85rem;
-  opacity: 0.8;
-}
-
-.progress-bar-wrap {
-  width: 100%;
-  height: 3px;
-  background: var(--progress-track);
-  position: absolute;
-  bottom: 0;
-  left: 0;
-}
-
-.progress-bar-fill {
-  height: 100%;
-  background: var(--progress-fill);
-  transition: width 0.3s ease;
-  width: 0%;
-}
-
-.container {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 32px 20px 100px;
-}
-
-.exam-header {
-  text-align: center;
-  margin-bottom: 36px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--border);
-}
-
-.exam-header h1 {
-  font-family: 'DM Serif Display', Georgia, serif;
-  font-size: 1.75rem;
-  color: var(--navy);
-  margin-bottom: 6px;
-  text-wrap: balance;
-}
-
-.exam-header .subtitle {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
-
-.exam-header .exam-meta {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  margin-top: 16px;
-  flex-wrap: wrap;
-}
-
-.exam-meta span {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  background: var(--section-tag);
-  padding: 4px 12px;
-  border-radius: 4px;
-}
-
-.section-divider {
-  font-family: 'DM Serif Display', Georgia, serif;
-  font-size: 1.2rem;
-  color: var(--navy);
-  margin: 36px 0 20px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--amber);
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.section-divider .marks {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.question-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 20px 24px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow);
-  transition: border-color 0.2s;
-}
-
-.question-card.answered { border-left: 3px solid var(--correct); }
-.question-card.unanswered { border-left: 3px solid transparent; }
-.question-card.result-correct { border-left: 3px solid var(--correct); background: var(--correct-bg); }
-.question-card.result-incorrect { border-left: 3px solid var(--incorrect); background: var(--incorrect-bg); }
-.question-card.result-skipped { border-left: 3px solid var(--skip-border); background: var(--skip-bg); }
-
-.q-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 12px;
-  gap: 12px;
-}
-
-.q-number {
-  font-weight: 700;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-.q-session {
-  font-size: 0.72rem;
-  color: var(--section-tag-text);
-  background: var(--section-tag);
-  padding: 2px 8px;
-  border-radius: 3px;
-  white-space: nowrap;
-}
-
-.q-text {
-  font-size: 0.95rem;
-  line-height: 1.65;
-  margin-bottom: 16px;
-  color: var(--text);
-}
-
-.options {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.option {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 14px;
-  background: var(--option-bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.15s;
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.option:hover { background: var(--hover); }
-
-.option.selected {
-  background: var(--option-selected);
-  border-color: var(--option-border-selected);
-}
-
-.option.correct-answer {
-  background: var(--correct-bg);
-  border-color: var(--correct);
-}
-
-.option.wrong-answer {
-  background: var(--incorrect-bg);
-  border-color: var(--incorrect);
-}
-
-.option.disabled { pointer-events: none; }
-
-.option input[type="radio"] {
-  margin-top: 3px;
-  flex-shrink: 0;
-  accent-color: var(--option-border-selected);
-}
-
-.option label { cursor: pointer; flex: 1; }
-
-.result-badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 2px 10px;
-  border-radius: 3px;
-  margin-left: 8px;
-}
-
-.result-badge.correct { background: var(--correct); color: #fff; }
-.result-badge.incorrect { background: var(--incorrect); color: #fff; }
-.result-badge.skipped { background: var(--skip-border); color: #1a2744; }
-
-.explanation {
-  margin-top: 14px;
-  padding: 12px 14px;
-  background: var(--option-bg);
-  border-radius: 6px;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--text);
-  border-left: 3px solid var(--correct);
-}
-
-.explanation strong { color: var(--correct); }
-
-.subjective-area {
-  width: 100%;
-  min-height: 140px;
-  padding: 12px 14px;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  border: 1px solid var(--input-border);
-  border-radius: 6px;
-  background: var(--input-bg);
-  color: var(--text);
-  resize: vertical;
-  transition: border-color 0.2s;
-}
-
-.subjective-area:focus {
-  outline: none;
-  border-color: var(--option-border-selected);
-}
-
-.subjective-area:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-.char-count {
-  text-align: right;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin-top: 4px;
-}
-
-.submit-section {
-  text-align: center;
-  margin-top: 40px;
-  padding-top: 28px;
-  border-top: 1px solid var(--border);
-}
-
-.submit-btn {
-  font-family: 'Inter', sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  padding: 14px 48px;
-  background: var(--amber);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.submit-btn:hover { opacity: 0.9; }
-.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-.submit-warning {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-top: 10px;
-}
-
-.start-screen {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 80vh;
-  text-align: center;
-  padding: 40px 20px;
-}
-
-.start-screen h1 {
-  font-family: 'DM Serif Display', Georgia, serif;
-  font-size: 2rem;
-  color: var(--navy);
-  margin-bottom: 8px;
-  text-wrap: balance;
-}
-
-.start-screen .sub {
-  color: var(--text-muted);
-  margin-bottom: 28px;
-  font-size: 0.95rem;
-}
-
-.start-info {
-  text-align: left;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 24px;
-  max-width: 480px;
-  width: 100%;
-  margin-bottom: 28px;
-  box-shadow: var(--shadow);
-}
-
-.start-info dt {
-  font-weight: 600;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-top: 14px;
-}
-
-.start-info dt:first-child { margin-top: 0; }
-
-.start-info dd {
-  font-size: 0.95rem;
-  margin-top: 2px;
-}
-
-.start-btn {
-  font-family: 'Inter', sans-serif;
-  font-size: 1.05rem;
-  font-weight: 600;
-  padding: 14px 52px;
-  background: var(--amber);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.start-btn:hover { opacity: 0.9; }
-
-.negative-note {
-  background: var(--amber-light);
-  border-left: 3px solid var(--amber);
-  padding: 10px 14px;
-  font-size: 0.82rem;
-  color: var(--text);
-  border-radius: 0 4px 4px 0;
-  margin-bottom: 24px;
-}
-
-.hidden { display: none !important; }
-
-/* Score card */
-.score-card {
-  background: var(--surface);
-  border: 2px solid var(--amber);
-  border-radius: 12px;
-  padding: 32px;
-  text-align: center;
-  margin-bottom: 32px;
-  box-shadow: var(--shadow);
-}
-
-.score-card h2 {
-  font-family: 'DM Serif Display', Georgia, serif;
-  font-size: 1.5rem;
-  color: var(--navy);
-  margin-bottom: 20px;
-}
-
-.score-big {
-  font-size: 3.5rem;
-  font-weight: 700;
-  color: var(--navy);
-  font-variant-numeric: tabular-nums;
-}
-
-.score-big span { font-size: 1.5rem; color: var(--text-muted); }
-
-.score-row {
-  display: flex;
-  justify-content: center;
-  gap: 32px;
-  margin-top: 20px;
-  flex-wrap: wrap;
-}
-
-.score-item {
-  text-align: center;
-}
-
-.score-item .label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-}
-
-.score-item .value {
-  font-size: 1.3rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.score-item .value.green { color: var(--correct); }
-.score-item .value.red { color: var(--incorrect); }
-.score-item .value.amber { color: var(--amber); }
-
-.session-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 10px;
-  margin: 20px 0;
-}
-
-.session-chip {
-  background: var(--option-bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 10px 12px;
-  font-size: 0.82rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.session-chip .s-score {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.session-chip.strong { border-left: 3px solid var(--correct); }
-.session-chip.weak { border-left: 3px solid var(--incorrect); }
-.session-chip.ok { border-left: 3px solid var(--amber); }
-
-.sub-tip {
-  margin-top: 14px;
-  padding: 12px 14px;
-  background: var(--option-bg);
-  border-radius: 6px;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--text);
-  border-left: 3px solid var(--option-border-selected);
-}
-
-.retake-btn {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 12px 36px;
-  background: var(--navy-light);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  margin-top: 16px;
-}
-
-.retake-btn:hover { opacity: 0.9; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;min-height:100vh}
+.timer-bar{position:sticky;top:0;z-index:100;background:var(--timer-bg);color:var(--timer-text);display:flex;align-items:center;justify-content:space-between;padding:10px 24px;border-bottom:2px solid var(--amber);gap:16px;flex-wrap:wrap}
+.timer-left{display:flex;align-items:center;gap:16px}
+.timer-clock{font-family:'Inter',monospace;font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.timer-clock.warning{color:var(--amber)}.timer-clock.danger{color:var(--incorrect);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.timer-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.progress-info{font-size:.85rem;opacity:.8}
+.progress-bar-wrap{width:100%;height:3px;background:var(--progress-track);position:absolute;bottom:0;left:0}
+.progress-bar-fill{height:100%;background:var(--progress-fill);transition:width .3s;width:0%}
+.container{max-width:760px;margin:0 auto;padding:32px 20px 100px}
+.exam-header{text-align:center;margin-bottom:36px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+.exam-header h1{font-family:'DM Serif Display',Georgia,serif;font-size:1.75rem;color:var(--navy);margin-bottom:6px;text-wrap:balance}
+.exam-header .subtitle{color:var(--text-muted);font-size:.9rem}
+.exam-header .exam-meta{display:flex;justify-content:center;gap:24px;margin-top:16px;flex-wrap:wrap}
+.exam-meta span{font-size:.82rem;color:var(--text-muted);background:var(--section-tag);padding:4px 12px;border-radius:4px}
+.section-divider{font-family:'DM Serif Display',Georgia,serif;font-size:1.2rem;color:var(--navy);margin:36px 0 20px;padding-bottom:8px;border-bottom:2px solid var(--amber);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.section-divider .marks{font-family:'Inter',sans-serif;font-size:.78rem;color:var(--text-muted);font-weight:500}
+.question-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px 24px;margin-bottom:16px;box-shadow:var(--shadow);transition:border-color .2s}
+.question-card.answered{border-left:3px solid var(--correct)}.question-card.unanswered{border-left:3px solid transparent}
+.question-card.result-correct{border-left:3px solid var(--correct);background:var(--correct-bg)}
+.question-card.result-incorrect{border-left:3px solid var(--incorrect);background:var(--incorrect-bg)}
+.question-card.result-skipped{border-left:3px solid var(--skip-border);background:var(--skip-bg)}
+.q-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;gap:12px}
+.q-number{font-weight:700;font-size:.82rem;color:var(--text-muted);flex-shrink:0}
+.q-session{font-size:.72rem;color:var(--section-tag-text);background:var(--section-tag);padding:2px 8px;border-radius:3px;white-space:nowrap}
+.q-text{font-size:.95rem;line-height:1.65;margin-bottom:16px;color:var(--text)}
+.options{display:flex;flex-direction:column;gap:8px}
+.option{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:var(--option-bg);border:1px solid var(--border);border-radius:6px;cursor:pointer;transition:all .15s;font-size:.9rem;line-height:1.5}
+.option:hover{background:var(--hover)}.option.selected{background:var(--option-selected);border-color:var(--option-border-selected)}
+.option.correct-answer{background:var(--correct-bg);border-color:var(--correct)}
+.option.wrong-answer{background:var(--incorrect-bg);border-color:var(--incorrect)}
+.option.disabled{pointer-events:none}
+.option input[type="radio"]{margin-top:3px;flex-shrink:0;accent-color:var(--option-border-selected)}
+.option label{cursor:pointer;flex:1}
+.result-badge{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 10px;border-radius:3px;margin-left:8px}
+.result-badge.correct{background:var(--correct);color:#fff}.result-badge.incorrect{background:var(--incorrect);color:#fff}
+.result-badge.skipped{background:var(--skip-border);color:#1a2744}
+.explanation{margin-top:14px;padding:12px 14px;background:var(--option-bg);border-radius:6px;font-size:.85rem;line-height:1.6;color:var(--text);border-left:3px solid var(--correct)}
+.explanation strong{color:var(--correct)}
+.subjective-area{width:100%;min-height:140px;padding:12px 14px;font-family:'Inter',sans-serif;font-size:.9rem;line-height:1.6;border:1px solid var(--input-border);border-radius:6px;background:var(--input-bg);color:var(--text);resize:vertical;transition:border-color .2s}
+.subjective-area:focus{outline:none;border-color:var(--option-border-selected)}
+.subjective-area:disabled{opacity:.7;cursor:not-allowed}
+.char-count{text-align:right;font-size:.75rem;color:var(--text-muted);margin-top:4px}
+.submit-section{text-align:center;margin-top:40px;padding-top:28px;border-top:1px solid var(--border)}
+.submit-btn{font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;padding:14px 48px;background:var(--amber);color:#fff;border:none;border-radius:6px;cursor:pointer;transition:opacity .2s}
+.submit-btn:hover{opacity:.9}.submit-btn:disabled{opacity:.5;cursor:not-allowed}
+.submit-warning{font-size:.8rem;color:var(--text-muted);margin-top:10px}
+.start-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;text-align:center;padding:40px 20px}
+.start-screen h1{font-family:'DM Serif Display',Georgia,serif;font-size:2rem;color:var(--navy);margin-bottom:8px;text-wrap:balance}
+.start-screen .sub{color:var(--text-muted);margin-bottom:28px;font-size:.95rem}
+.start-info{text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:24px;max-width:480px;width:100%;margin-bottom:28px;box-shadow:var(--shadow)}
+.start-info dt{font-weight:600;font-size:.82rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-top:14px}
+.start-info dt:first-child{margin-top:0}
+.start-info dd{font-size:.95rem;margin-top:2px}
+.exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:480px;width:100%;margin-bottom:20px}
+.exam-card{background:var(--surface);border:2px solid var(--border);border-radius:8px;padding:20px;cursor:pointer;transition:all .2s;text-align:center}
+.exam-card:hover{border-color:var(--amber);transform:translateY(-2px);box-shadow:0 4px 12px rgba(26,39,68,0.12)}
+.exam-card .exam-num{font-family:'DM Serif Display',Georgia,serif;font-size:1.3rem;color:var(--navy);margin-bottom:4px}
+.exam-card .exam-desc{font-size:.78rem;color:var(--text-muted)}
+.exam-card.active{border-color:var(--amber);background:var(--amber-light)}
+.negative-note{background:var(--amber-light);border-left:3px solid var(--amber);padding:10px 14px;font-size:.82rem;color:var(--text);border-radius:0 4px 4px 0;margin-bottom:24px}
+.hidden{display:none!important}
+.score-card{background:var(--surface);border:2px solid var(--amber);border-radius:12px;padding:32px;text-align:center;margin-bottom:32px;box-shadow:var(--shadow)}
+.score-card h2{font-family:'DM Serif Display',Georgia,serif;font-size:1.5rem;color:var(--navy);margin-bottom:20px}
+.score-big{font-size:3.5rem;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.score-big span{font-size:1.5rem;color:var(--text-muted)}
+.score-row{display:flex;justify-content:center;gap:32px;margin-top:20px;flex-wrap:wrap}
+.score-item{text-align:center}
+.score-item .label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)}
+.score-item .value{font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}
+.score-item .value.green{color:var(--correct)}.score-item .value.red{color:var(--incorrect)}.score-item .value.amber{color:var(--amber)}
+.session-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:20px 0}
+.session-chip{background:var(--option-bg);border:1px solid var(--border);border-radius:6px;padding:10px 12px;font-size:.82rem;display:flex;justify-content:space-between;align-items:center}
+.session-chip .s-score{font-weight:700;font-variant-numeric:tabular-nums}
+.session-chip.strong{border-left:3px solid var(--correct)}.session-chip.weak{border-left:3px solid var(--incorrect)}.session-chip.ok{border-left:3px solid var(--amber)}
+.sub-tip{margin-top:14px;padding:12px 14px;background:var(--option-bg);border-radius:6px;font-size:.85rem;line-height:1.6;color:var(--text);border-left:3px solid var(--option-border-selected)}
+.retake-btn{font-family:'Inter',sans-serif;font-size:.95rem;font-weight:600;padding:12px 36px;background:var(--navy-light);color:#fff;border:none;border-radius:6px;cursor:pointer;margin-top:0}
+.retake-btn:hover{opacity:.9}
+.next-exam-link{display:inline-block;margin-top:12px;font-size:.85rem;color:var(--option-border-selected);text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -605,19 +132,20 @@ body {
   <p class="sub">Future-Ready Product Management with Applied AI<br>iHUB DivyaSampark, IIT Roorkee</p>
   <div class="start-info">
     <dl>
-      <dt>Duration</dt>
-      <dd>90 Minutes</dd>
-      <dt>Format</dt>
-      <dd>20 Objective (MCQ) + 4 Subjective</dd>
-      <dt>Total Marks</dt>
-      <dd>100 (MCQ: 80 + Subjective: 20)</dd>
-      <dt>Negative Marking</dt>
-      <dd>MCQ only &mdash; correct +4, incorrect &minus;1</dd>
-      <dt>Syllabus</dt>
-      <dd>Sessions 1&ndash;8: PM Fundamentals, Research, MVP, Design Thinking</dd>
+      <dt>Duration</dt><dd>90 Minutes</dd>
+      <dt>Format</dt><dd>20 Objective (MCQ) + 4 Subjective</dd>
+      <dt>Total Marks</dt><dd>100 (MCQ: 80 + Subjective: 20)</dd>
+      <dt>Negative Marking</dt><dd>MCQ only &mdash; correct +4, incorrect &minus;1</dd>
+      <dt>Syllabus</dt><dd>Sessions 1&ndash;8: PM Fundamentals, Research, MVP, Design Thinking</dd>
     </dl>
   </div>
-  <button class="start-btn" onclick="startExam()">Start Evaluation</button>
+  <p style="font-weight:600;font-size:.9rem;margin-bottom:12px;color:var(--navy);">Choose an Exam</p>
+  <div class="exam-grid">
+    <div class="exam-card" onclick="startExam(1)"><div class="exam-num">Exam 1</div><div class="exam-desc">Foundational concepts</div></div>
+    <div class="exam-card" onclick="startExam(2)"><div class="exam-num">Exam 2</div><div class="exam-desc">Applied scenarios</div></div>
+    <div class="exam-card" onclick="startExam(3)"><div class="exam-num">Exam 3</div><div class="exam-desc">Framework deep-dive</div></div>
+    <div class="exam-card" onclick="startExam(4)"><div class="exam-num">Exam 4</div><div class="exam-desc">Case-based reasoning</div></div>
+  </div>
 </div>
 
 <div id="examScreen" class="hidden">
@@ -629,33 +157,17 @@ body {
     <span class="progress-info" id="progressInfo">0 / 24 answered</span>
     <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
   </div>
-
   <div class="container">
     <div class="exam-header">
-      <h1>Module 1 Mock Evaluation</h1>
+      <h1 id="examTitle">Module 1 Mock Evaluation</h1>
       <p class="subtitle">Future-Ready Product Management &middot; iHUB DivyaSampark, IIT Roorkee</p>
-      <div class="exam-meta">
-        <span>20 MCQ &times; 4 marks</span>
-        <span>4 Subjective &times; 5 marks</span>
-        <span>Total: 100 marks</span>
-      </div>
+      <div class="exam-meta"><span>20 MCQ &times; 4 marks</span><span>4 Subjective &times; 5 marks</span><span>Total: 100 marks</span></div>
     </div>
-
-    <div class="section-divider">
-      <span>Section A &mdash; Objective Questions</span>
-      <span class="marks">80 marks &middot; +4 / &minus;1</span>
-    </div>
-    <div class="negative-note">Negative marking applies: +4 for correct, &minus;1 for incorrect. Unanswered questions score 0. Choose carefully.</div>
-
+    <div class="section-divider"><span>Section A &mdash; Objective Questions</span><span class="marks">80 marks &middot; +4 / &minus;1</span></div>
+    <div class="negative-note">Negative marking applies: +4 for correct, &minus;1 for incorrect. Unanswered questions score 0.</div>
     <div id="mcqContainer"></div>
-
-    <div class="section-divider">
-      <span>Section B &mdash; Subjective Questions</span>
-      <span class="marks">20 marks &middot; No negative marking</span>
-    </div>
-
+    <div class="section-divider"><span>Section B &mdash; Subjective Questions</span><span class="marks">20 marks &middot; No negative marking</span></div>
     <div id="subjectiveContainer"></div>
-
     <div class="submit-section">
       <button class="submit-btn" onclick="submitExam()">Submit Evaluation</button>
       <p class="submit-warning">Once submitted, you cannot change your answers.</p>
@@ -664,580 +176,382 @@ body {
 </div>
 
 <script>
-const MCQ = [
-  {
-    q: "Which of the following BEST describes the primary role of a Product Manager?",
-    options: [
-      "Writing code and deploying features to production",
-      "Identifying customer problems and guiding the team to build the right solutions",
-      "Managing the engineering team's daily standup schedule",
-      "Creating marketing campaigns and managing ad budgets"
-    ],
-    answer: 1,
-    session: 1,
-    explanation: "A PM's core job is to identify what problems are worth solving for customers and then guide cross-functional teams to build the right solutions. They don't write code, manage standups (that's a Scrum Master), or run marketing campaigns."
-  },
-  {
-    q: "In the AARRR (Pirate Metrics) framework, what does the second 'R' stand for?",
-    options: [
-      "Retention",
-      "Revenue",
-      "Referral",
-      "Reach"
-    ],
-    answer: 1,
-    session: 1,
-    explanation: "AARRR stands for Acquisition, Activation, Retention, Revenue, Referral. The second R is Revenue — it measures whether users are paying or generating monetary value for the business."
-  },
-  {
-    q: "The Kano Model categorizes product features into different types. A feature that customers do NOT explicitly ask for but causes delight when present is called a:",
-    options: [
-      "Basic (Must-be) feature",
-      "Performance feature",
-      "Excitement (Delighter) feature",
-      "Indifferent feature"
-    ],
-    answer: 2,
-    session: 1,
-    explanation: "Excitement/Delighter features are unexpected — customers don't ask for them, but they create disproportionate satisfaction when present. Basic features are expected (their absence causes dissatisfaction). Performance features have linear satisfaction (more is better)."
-  },
-  {
-    q: "In the HEART framework developed by Google, what does the 'A' stand for?",
-    options: [
-      "Acquisition",
-      "Adoption",
-      "Activation",
-      "Availability"
-    ],
-    answer: 1,
-    session: 1,
-    explanation: "HEART stands for Happiness, Engagement, Adoption, Retention, Task success. Adoption measures whether new users are starting to use a feature or product."
-  },
-  {
-    q: "A PM at a small startup (5-person team) is MOST likely to differ from a PM at a large enterprise because they:",
-    options: [
-      "Focus exclusively on writing product requirements documents",
-      "Wear multiple hats — handling research, design input, analytics, and even customer support",
-      "Only communicate with the engineering team and no other stakeholders",
-      "Have a narrower scope focused only on one micro-feature"
-    ],
-    answer: 1,
-    session: 1,
-    explanation: "At a startup, PMs wear many hats because there are fewer specialized roles. At large enterprises, PMs tend to have narrower, more specialized scope. Startup PMs often handle research, design coordination, analytics, and customer-facing work."
-  },
-  {
-    q: "Which tool is BEST suited for tracking engineering tasks, sprint planning, and backlog management?",
-    options: [
-      "Figma",
-      "Notion",
-      "Jira",
-      "Slack"
-    ],
-    answer: 2,
-    session: 2,
-    explanation: "Jira is purpose-built for task tracking, sprint planning, and backlog management. Figma is for design, Notion for documentation/wikis, and Slack for team communication."
-  },
-  {
-    q: "A Product Manager's typical day involves constant context-switching. Which of the following is NOT typically part of a PM's daily routine?",
-    options: [
-      "Reviewing user feedback and analytics dashboards",
-      "Writing and merging pull requests into the main codebase",
-      "Aligning with design and engineering on priorities",
-      "Communicating roadmap updates to stakeholders"
-    ],
-    answer: 1,
-    session: 2,
-    explanation: "Writing and merging code (pull requests) is the responsibility of software engineers, not PMs. While a PM should understand technical concepts, they don't write production code. Their day revolves around research, prioritization, stakeholder communication, and team alignment."
-  },
-  {
-    q: "You need to understand the 'why' behind user behavior. Which research method is MOST appropriate?",
-    options: [
-      "A/B testing on the live product",
-      "Sending a multiple-choice survey to 1,000 users",
-      "Conducting in-depth one-on-one user interviews",
-      "Analyzing server log data for usage patterns"
-    ],
-    answer: 2,
-    session: 3,
-    explanation: "User interviews are the best qualitative method for understanding WHY users behave a certain way. A/B tests and log data show WHAT happens (quantitative), and multiple-choice surveys limit responses to predefined options, missing deeper motivations."
-  },
-  {
-    q: "In the New Product Development (NPD) process, user research is MOST critical at which stage?",
-    options: [
-      "Only during the final launch phase to plan marketing",
-      "Throughout all stages — from idea generation to post-launch iteration",
-      "Only during the initial idea screening stage",
-      "Only after the product has been built and shipped"
-    ],
-    answer: 1,
-    session: 3,
-    explanation: "User research is valuable at EVERY stage of NPD — from validating the initial idea, to testing prototypes, to gathering post-launch feedback for iteration. Limiting it to one phase risks building something nobody wants."
-  },
-  {
-    q: "Which research method is BEST for understanding what users actually do (not just what they say they do)?",
-    options: [
-      "Focus groups",
-      "Online surveys",
-      "Direct observation / contextual inquiry",
-      "Email questionnaires"
-    ],
-    answer: 2,
-    session: 3,
-    explanation: "Direct observation (contextual inquiry) lets you watch users in their natural environment, revealing actual behaviors. People often say one thing in interviews or surveys but do another. Observation captures the real behavior."
-  },
-  {
-    q: "During a user interview, the user says 'I wish the search was faster.' Which follow-up question BEST avoids leading the user?",
-    options: [
-      "So you think we should add filters to make search faster, right?",
-      "Would you prefer if we used AI-powered search?",
-      "Can you walk me through the last time you searched for something and what happened?",
-      "Don't you think most users feel the same way about our search?"
-    ],
-    answer: 2,
-    session: 4,
-    explanation: "Asking the user to walk through a specific past experience is an open-ended, non-leading technique. It lets them describe what happened without suggesting a solution. The other options all lead the user toward a specific answer or assumption."
-  },
-  {
-    q: "What is the PRIMARY risk of asking leading questions during a user interview?",
-    options: [
-      "The interview takes too long to complete",
-      "The user gives answers that confirm your existing assumptions instead of revealing their true experience",
-      "The user becomes uninterested and stops participating",
-      "It violates data privacy regulations"
-    ],
-    answer: 1,
-    session: 4,
-    explanation: "Leading questions create confirmation bias — users agree with the direction you've already suggested, so you hear what you expect rather than uncovering their real experience. This defeats the purpose of doing research in the first place."
-  },
-  {
-    q: "In an Empathy Map, which quadrant captures the user's unspoken anxieties, frustrations, and fears?",
-    options: [
-      "Says",
-      "Thinks",
-      "Does",
-      "Feels"
-    ],
-    answer: 3,
-    session: 5,
-    explanation: "The 'Feels' quadrant captures emotional states — anxieties, frustrations, fears, and hopes that the user may not directly articulate. 'Says' is direct quotes, 'Thinks' is internal beliefs they might not voice, and 'Does' is observable actions."
-  },
-  {
-    q: "Affinity clustering is used during research synthesis to:",
-    options: [
-      "Rank features by engineering effort required",
-      "Group similar observations and quotes from interviews to identify recurring themes",
-      "Calculate the statistical significance of survey responses",
-      "Map user flows through the product interface"
-    ],
-    answer: 1,
-    session: 5,
-    explanation: "Affinity clustering (or affinity diagramming) involves grouping similar notes, quotes, and observations from user research onto a board, then identifying patterns and themes. It's a qualitative synthesis technique, not a statistical or prioritization tool."
-  },
-  {
-    q: "A good user persona should include all of the following EXCEPT:",
-    options: [
-      "A clear set of goals and needs based on research",
-      "Behavioral patterns observed across multiple users",
-      "The actual name and personal contact details of a real interview participant",
-      "Pain points and frustrations the user segment faces"
-    ],
-    answer: 2,
-    session: 5,
-    explanation: "Personas are fictional, composite representations of a user segment — they should NEVER include the real name or contact details of an actual participant. That violates research ethics and privacy. Personas use fictional names and synthesize patterns from multiple users."
-  },
-  {
-    q: "In a competitive teardown, an 'indirect competitor' is best described as:",
-    options: [
-      "A company selling the exact same product to the same audience",
-      "A company solving the same underlying user need but with a fundamentally different product or approach",
-      "A company in an unrelated industry with no overlap",
-      "A company that was once a competitor but has since shut down"
-    ],
-    answer: 1,
-    session: 6,
-    explanation: "Indirect competitors solve the same core user need through a different approach. For example, for a food delivery app, a direct competitor is another delivery app, while an indirect competitor could be a meal-kit subscription or a restaurant's own ordering system."
-  },
-  {
-    q: "In a SWOT analysis, 'Threats' refer to:",
-    options: [
-      "Internal weaknesses in the product's UX or technology",
-      "External factors like new competitors, regulation changes, or market shifts that could harm the product",
-      "Features your product lacks compared to competitors",
-      "Bugs and technical debt in the current codebase"
-    ],
-    answer: 1,
-    session: 6,
-    explanation: "In SWOT, Threats are EXTERNAL factors outside your control that could negatively impact the product — new competitors, regulatory changes, market downturns, technology shifts. Internal problems fall under Weaknesses, not Threats."
-  },
-  {
-    q: "A 'Concierge MVP' is best described as:",
-    options: [
-      "Building a fully functional product with minimal UI polish",
-      "Manually delivering the service to users behind the scenes to test demand before building any technology",
-      "Creating a landing page with a sign-up form to gauge interest",
-      "Releasing a product with only one core feature"
-    ],
-    answer: 1,
-    session: 7,
-    explanation: "A Concierge MVP involves manually performing the service for users to validate demand and learn about their needs — no technology is built. The user knows it's manual. Example: personally curating grocery lists for users before building a recommendation algorithm."
-  },
-  {
-    q: "A 'Wizard of Oz' MVP differs from a Concierge MVP because:",
-    options: [
-      "It requires building the full back-end technology stack",
-      "The user believes they are interacting with an automated product, but a human is operating it manually behind the scenes",
-      "It focuses only on collecting email sign-ups",
-      "It involves shipping a physical prototype to users"
-    ],
-    answer: 1,
-    session: 7,
-    explanation: "In a Wizard of Oz MVP, the front-end looks like a real product to the user, but a human is secretly doing the work behind the scenes. Unlike Concierge (where users know it's manual), Wizard of Oz creates the illusion of automation to test whether users would engage with the real product."
-  },
-  {
-    q: "In Design Thinking, the correct sequence of the five stages is:",
-    options: [
-      "Define, Empathize, Ideate, Test, Prototype",
-      "Empathize, Define, Ideate, Prototype, Test",
-      "Ideate, Empathize, Define, Prototype, Test",
-      "Empathize, Ideate, Define, Test, Prototype"
-    ],
-    answer: 1,
-    session: 8,
-    explanation: "The correct order is: Empathize (understand users) → Define (frame the problem) → Ideate (brainstorm solutions) → Prototype (build quick models) → Test (validate with users). Each stage builds on the previous one."
-  }
-];
+var EXAMS = {
+1: {
+  mcq: [
+    {q:"Which of the following BEST describes the primary role of a Product Manager?",options:["Writing code and deploying features to production","Identifying customer problems and guiding the team to build the right solutions","Managing the engineering team's daily standup schedule","Creating marketing campaigns and managing ad budgets"],answer:1,session:1,explanation:"A PM's core job is to identify what problems are worth solving for customers and then guide cross-functional teams to build the right solutions."},
+    {q:"In the AARRR (Pirate Metrics) framework, what does the second 'R' stand for?",options:["Retention","Revenue","Referral","Reach"],answer:1,session:1,explanation:"AARRR = Acquisition, Activation, Retention, Revenue, Referral. The second R is Revenue."},
+    {q:"The Kano Model categorizes product features. A feature that customers do NOT explicitly ask for but causes delight when present is called a:",options:["Basic (Must-be) feature","Performance feature","Excitement (Delighter) feature","Indifferent feature"],answer:2,session:1,explanation:"Excitement/Delighter features are unexpected — customers don't ask for them, but they create disproportionate satisfaction when present."},
+    {q:"In the HEART framework by Google, what does the 'A' stand for?",options:["Acquisition","Adoption","Activation","Availability"],answer:1,session:1,explanation:"HEART = Happiness, Engagement, Adoption, Retention, Task success."},
+    {q:"A PM at a small startup (5-person team) is MOST likely to differ from a PM at a large enterprise because they:",options:["Focus exclusively on writing PRDs","Wear multiple hats — handling research, design input, analytics, and even customer support","Only communicate with engineers","Have a narrower scope focused on one micro-feature"],answer:1,session:1,explanation:"At a startup, PMs wear many hats because there are fewer specialized roles."},
+    {q:"Which tool is BEST suited for tracking engineering tasks, sprint planning, and backlog management?",options:["Figma","Notion","Jira","Slack"],answer:2,session:2,explanation:"Jira is purpose-built for task tracking, sprint planning, and backlog management."},
+    {q:"Which of the following is NOT typically part of a PM's daily routine?",options:["Reviewing user feedback and analytics dashboards","Writing and merging pull requests into the main codebase","Aligning with design and engineering on priorities","Communicating roadmap updates to stakeholders"],answer:1,session:2,explanation:"Writing and merging code is the responsibility of software engineers, not PMs."},
+    {q:"You need to understand the 'why' behind user behavior. Which research method is MOST appropriate?",options:["A/B testing on the live product","Sending a multiple-choice survey to 1,000 users","Conducting in-depth one-on-one user interviews","Analyzing server log data for usage patterns"],answer:2,session:3,explanation:"User interviews are the best qualitative method for understanding WHY users behave a certain way."},
+    {q:"In the New Product Development process, user research is MOST critical at which stage?",options:["Only during the final launch phase","Throughout all stages — from idea generation to post-launch iteration","Only during the initial idea screening stage","Only after the product has been built and shipped"],answer:1,session:3,explanation:"User research is valuable at EVERY stage of NPD."},
+    {q:"Which research method is BEST for understanding what users actually do (not what they say)?",options:["Focus groups","Online surveys","Direct observation / contextual inquiry","Email questionnaires"],answer:2,session:3,explanation:"Direct observation lets you watch users in their natural environment, revealing actual behaviors."},
+    {q:"During a user interview, a user says 'I wish search was faster.' Which follow-up BEST avoids leading?",options:["So you think we should add filters, right?","Would you prefer AI-powered search?","Can you walk me through the last time you searched for something?","Don't you think most users feel the same way?"],answer:2,session:4,explanation:"Asking the user to walk through a specific past experience is an open-ended, non-leading technique."},
+    {q:"What is the PRIMARY risk of asking leading questions during a user interview?",options:["The interview takes too long","The user gives answers confirming your assumptions instead of revealing their true experience","The user becomes uninterested","It violates data privacy regulations"],answer:1,session:4,explanation:"Leading questions create confirmation bias — users agree with your suggestion rather than sharing real experience."},
+    {q:"In an Empathy Map, which quadrant captures the user's unspoken anxieties, frustrations, and fears?",options:["Says","Thinks","Does","Feels"],answer:3,session:5,explanation:"The 'Feels' quadrant captures emotional states — anxieties, frustrations, fears, and hopes."},
+    {q:"Affinity clustering is used during research synthesis to:",options:["Rank features by engineering effort","Group similar observations from interviews to identify recurring themes","Calculate statistical significance of surveys","Map user flows through the product"],answer:1,session:5,explanation:"Affinity clustering groups similar notes and quotes from interviews to identify patterns and themes."},
+    {q:"A good user persona should include all of the following EXCEPT:",options:["Clear goals and needs based on research","Behavioral patterns across multiple users","Actual name and contact details of a real participant","Pain points the user segment faces"],answer:2,session:5,explanation:"Personas are fictional composites — never include real participant names or contact details."},
+    {q:"An 'indirect competitor' is best described as:",options:["A company selling the exact same product","A company solving the same user need with a fundamentally different approach","A company in an unrelated industry","A company that has shut down"],answer:1,session:6,explanation:"Indirect competitors solve the same core user need through a different approach."},
+    {q:"In a SWOT analysis, 'Threats' refer to:",options:["Internal weaknesses in UX or technology","External factors like new competitors or regulation changes that could harm the product","Features your product lacks","Bugs and technical debt"],answer:1,session:6,explanation:"Threats are EXTERNAL factors outside your control that could negatively impact the product."},
+    {q:"A 'Concierge MVP' is best described as:",options:["Building a fully functional product with minimal UI","Manually delivering the service to users to test demand before building technology","A landing page with a sign-up form","Releasing a product with only one feature"],answer:1,session:7,explanation:"A Concierge MVP involves manually performing the service for users — no technology is built."},
+    {q:"A 'Wizard of Oz' MVP differs from a Concierge MVP because:",options:["It requires the full back-end stack","The user believes they are interacting with an automated product, but a human operates it behind the scenes","It only collects email sign-ups","It involves shipping a physical prototype"],answer:1,session:7,explanation:"In Wizard of Oz, the user THINKS it's automated but a human is secretly doing the work. In Concierge, the user KNOWS it's manual."},
+    {q:"In Design Thinking, the correct sequence of stages is:",options:["Define, Empathize, Ideate, Test, Prototype","Empathize, Define, Ideate, Prototype, Test","Ideate, Empathize, Define, Prototype, Test","Empathize, Ideate, Define, Test, Prototype"],answer:1,session:8,explanation:"The correct order: Empathize → Define → Ideate → Prototype → Test."}
+  ],
+  subjective: [
+    {q:"You are the PM for a food delivery app that has seen a 20% drop in repeat orders over the last quarter. Describe how you would use at least TWO research methods to diagnose the root cause. Explain why you chose each method and what insights you expect.",session:"3 & 4",marks:5,tips:"Pick two distinct methods (one quantitative, one qualitative). Explain WHY each suits this problem. Describe expected insights. Connect both to the repeat-order drop."},
+    {q:"You have conducted 8 user interviews for a fitness tracking app. Users mention: 'I forget to log my workouts', 'I feel guilty when I miss a day', 'I wish it felt less like a chore.' Create an Empathy Map (Says, Thinks, Does, Feels) and write a one-paragraph user persona.",session:"5",marks:5,tips:"Fill all four quadrants with distinct entries. Says = direct quotes, Thinks = internal beliefs, Does = observable behaviors, Feels = emotions. Persona needs fictional name, goals, pain points."},
+    {q:"You are launching an online tutoring platform for college students. Compare any TWO types of MVPs — for each, explain what it is, what you would learn, and which you recommend for this case and why.",session:"7",marks:5,tips:"Clearly define both MVP types. Describe specific learning for this tutoring scenario. Make a clear recommendation with reasoning. Consider trade-offs: cost, time, quality of validation."},
+    {q:"Apply Design Thinking to: 'College students in small towns struggle to find affordable, reliable transportation to campus.' Walk through all five stages and describe one concrete action or output at each stage.",session:"8",marks:5,tips:"Cover ALL five stages. For each, name one specific action AND one concrete output. Outputs should build on each other. Define stage should produce a 'How Might We' statement."}
+  ]
+},
+2: {
+  mcq: [
+    {q:"What is the MOST important skill for a Product Manager across all company sizes?",options:["Fluency in at least two programming languages","The ability to prioritize what to build based on user needs and business goals","Advanced data science and statistical modeling","Visual design skills for creating high-fidelity mockups"],answer:1,session:1,explanation:"PMs must prioritize what to build by balancing user needs with business goals — this is the core PM skill regardless of company size."},
+    {q:"In the AARRR framework, 'Activation' refers to:",options:["The moment a user first hears about the product","The user's first positive experience with the product's core value","The user making their first payment","The user referring friends to the product"],answer:1,session:1,explanation:"Activation is when users experience the product's core value for the first time — the 'aha moment'."},
+    {q:"In the Kano Model, a 'Basic' (Must-be) feature is one that:",options:["Linearly increases satisfaction as it improves","Delights users when present but causes no dissatisfaction when absent","Causes strong dissatisfaction when absent but is taken for granted when present","Has no impact on user satisfaction either way"],answer:2,session:1,explanation:"Basic features are expected — their presence doesn't delight, but their absence causes strong dissatisfaction (e.g., a phone making calls)."},
+    {q:"The HEART framework's 'Task Success' metric typically measures:",options:["How many tasks the engineering team completes per sprint","How efficiently and effectively users can complete key tasks within the product","How many customer support tickets are resolved","The uptime percentage of the product's servers"],answer:1,session:1,explanation:"Task Success measures efficiency (time, steps) and effectiveness (completion rate, error rate) of users doing core tasks in the product."},
+    {q:"A Growth PM primarily focuses on:",options:["Building entirely new products from scratch","Optimizing user acquisition, engagement, and retention through experiments","Managing the company's annual budget and P&L","Writing technical architecture documents"],answer:1,session:1,explanation:"Growth PMs focus on metrics-driven optimization — running experiments to improve acquisition, activation, retention, and revenue."},
+    {q:"Figma is primarily used by product teams for:",options:["Version control of source code","UI/UX design, prototyping, and design collaboration","Database management and SQL queries","Automated testing and CI/CD pipelines"],answer:1,session:2,explanation:"Figma is a collaborative design tool for creating UI/UX designs, interactive prototypes, and design systems."},
+    {q:"A PM uses Notion primarily for:",options:["Writing and deploying production code","Creating and organizing product documentation, meeting notes, and knowledge bases","Designing user interfaces","Managing cloud infrastructure"],answer:1,session:2,explanation:"Notion is a documentation and knowledge management tool — PMs use it for PRDs, meeting notes, wikis, and team knowledge bases."},
+    {q:"Quantitative research methods are BEST suited for answering which type of question?",options:["Why do users feel frustrated with the checkout flow?","What percentage of users drop off at step 3 of onboarding?","What unmet emotional needs do our users have?","How do users describe their experience in their own words?"],answer:1,session:3,explanation:"Quantitative methods (analytics, surveys with closed questions) answer WHAT/HOW MANY questions with numbers and statistics."},
+    {q:"During the 'Idea Generation' stage of NPD, the PRIMARY goal of user research is to:",options:["Validate that the final product works correctly","Identify unmet needs and opportunities that could inspire new product ideas","Test marketing messages for an upcoming launch","Measure post-launch retention rates"],answer:1,session:3,explanation:"In the idea generation stage, research helps identify unmet needs and opportunities — it's about finding the right problem before building solutions."},
+    {q:"A survey is MOST useful when you need to:",options:["Deeply understand one user's emotional journey with the product","Collect structured data from a large number of users to identify patterns at scale","Observe how users interact with a product in their natural environment","Explore completely unknown problem spaces with no prior hypotheses"],answer:1,session:3,explanation:"Surveys excel at collecting structured, quantifiable data from many users — useful for identifying patterns and measuring sentiment at scale."},
+    {q:"Which of the following is the BEST example of an open-ended interview question?",options:["Do you like our new feature? Yes or No.","On a scale of 1-10, how would you rate our product?","Tell me about a time when you tried to accomplish [task] and what happened.","Would you prefer option A or option B?"],answer:2,session:4,explanation:"'Tell me about a time...' invites storytelling and rich detail. The others are closed (yes/no, scale, or forced choice)."},
+    {q:"'Confirmation bias' in user research means:",options:["Users confirm their email address before participating in research","The researcher unconsciously seeks or interprets data in ways that confirm their pre-existing beliefs","The user confirms that the product works as expected","Multiple researchers confirm the same finding independently"],answer:1,session:4,explanation:"Confirmation bias is when a researcher unconsciously steers interviews or interprets data to support what they already believe — it's a major research pitfall."},
+    {q:"In an Empathy Map, the 'Thinks' quadrant captures:",options:["What users say out loud during interviews","Internal beliefs, worries, and thoughts the user may not directly express","Physical actions the user takes","The user's emotional reactions to a product"],answer:1,session:5,explanation:"'Thinks' captures internal beliefs and considerations that users might not vocalize — things you infer from context, hesitation, or body language."},
+    {q:"The primary purpose of creating a user persona is to:",options:["Replace the need for ongoing user research","Create a shared, research-based reference that keeps the team aligned on who they are building for","Generate a profile to sell to advertisers","Document the demographics of every individual user in the database"],answer:1,session:5,explanation:"Personas align the entire team around a shared understanding of the target user — their goals, needs, and pain points — so decisions stay user-centered."},
+    {q:"What distinguishes 'stated needs' from 'latent needs'?",options:["Stated needs are more important than latent needs","Stated needs are what users explicitly say they want; latent needs are deeper, often unarticulated needs","Latent needs only apply to B2B products","Stated needs come from surveys while latent needs come from analytics"],answer:1,session:5,explanation:"Users can articulate stated needs ('I want faster search'), but latent needs are deeper and unspoken ('I need to feel in control of my time'). Great PMs uncover latent needs."},
+    {q:"A feature comparison matrix in a competitive teardown is used to:",options:["List internal bugs and technical debt","Compare specific features across competitors side-by-side in a structured table","Assign tasks to engineering sprints","Track the company's financial performance vs competitors"],answer:1,session:6,explanation:"A feature comparison matrix lists key features as rows and competitors as columns, allowing side-by-side comparison of capabilities."},
+    {q:"In SWOT analysis, 'Opportunities' are:",options:["Internal strengths the team can leverage","External conditions or trends the product could capitalize on for growth","Weaknesses that could be improved","Threats from competitors"],answer:1,session:6,explanation:"Opportunities are favorable EXTERNAL conditions — market trends, regulation changes, competitor gaps, new technology — that the product could leverage."},
+    {q:"A Demo Video MVP (like Dropbox's original launch) is effective because it:",options:["Delivers the full product experience to early users","Shows the product concept and gauges interest (sign-ups, shares) before writing any code","Requires users to pay upfront before seeing the product","Automates the entire service from day one"],answer:1,session:7,explanation:"A demo video shows what the product WILL do, letting you measure interest (email sign-ups, social shares) before investing in development."},
+    {q:"When deciding how 'minimal' an MVP should be, the PRIMARY consideration is:",options:["How many features competitors already have","What is the minimum needed to test the team's riskiest assumption about the product","How polished the UI needs to be for investors","The total engineering budget available"],answer:1,session:7,explanation:"An MVP should be just enough to test your riskiest assumption — the thing that, if wrong, means the whole product idea fails."},
+    {q:"In Design Thinking, the 'Define' stage produces:",options:["A working prototype ready for user testing","A clearly framed problem statement or 'How Might We' question based on empathy research","A list of 50+ brainstormed solution ideas","A final product specification document"],answer:1,session:8,explanation:"The Define stage synthesizes empathy research into a clear, actionable problem statement (often framed as 'How Might We...?')."}
+  ],
+  subjective: [
+    {q:"You are the PM for an e-commerce app. Customer complaints about delivery delays have increased 40% this quarter, and your NPS score has dropped from 45 to 28. Outline a research plan using at least TWO methods to understand the root causes. For each method, explain what you would do, why, and what you expect to learn.",session:"3 & 4",marks:5,tips:"Pick two complementary methods (e.g., data analytics to find WHERE delays happen + interviews to understand WHY). Be specific to the e-commerce/delivery context. Show how findings from method 1 inform method 2."},
+    {q:"A team building a personal finance app for young professionals (ages 22-30) has collected these user quotes: 'I know I should save but I never do', 'Budgeting apps make me feel judged', 'I check my balance only when I'm worried.' Create an Empathy Map and a persona. Then explain one insight where what users SAY differs from their deeper underlying need.",session:"5",marks:5,tips:"All four quadrants must be distinct. The persona should reflect this specific demographic (young professional, 22-30). The stated vs. latent need analysis is key — e.g., they SAY 'I want budgeting tools' but they NEED 'to feel in control without guilt'."},
+    {q:"You want to validate a new 'AI resume review' tool for job seekers. Compare a Landing Page MVP vs. a Wizard of Oz MVP for this idea. For each: what would you build, what would you measure, and what are the limitations? Which would you choose and why?",session:"7",marks:5,tips:"Define both MVPs concretely for this specific product. Landing Page = what's on the page, what CTA, what you measure. Wizard of Oz = what the user sees, what happens behind the scenes. Discuss limitations of each. Justify your pick."},
+    {q:"Apply all five stages of Design Thinking to this problem: 'Remote workers in India struggle with unreliable internet during critical video calls.' For each stage, describe one concrete action and one deliverable. Explain how each stage connects to the next.",session:"8",marks:5,tips:"All five stages with specific actions and outputs. The 'connection' between stages is important — show how Define builds on Empathize, Ideate builds on Define, etc. Prototype and Test should be realistic (not 'build the full app')."}
+  ]
+},
+3: {
+  mcq: [
+    {q:"A Technical PM differs from a traditional PM primarily because they:",options:["Only work on consumer-facing products","Have deeper engineering expertise and focus on infrastructure, APIs, or developer-facing products","Don't need to understand user needs","Report directly to the CEO instead of the VP of Product"],answer:1,session:1,explanation:"Technical PMs have strong engineering backgrounds and typically work on platform, infrastructure, API, or developer tools — products where technical depth is essential."},
+    {q:"In the AARRR framework, 'Referral' measures:",options:["How often users open the app","Whether users recommend the product to others, driving organic growth","The revenue per user per month","How quickly new features are shipped"],answer:1,session:1,explanation:"Referral measures word-of-mouth and organic growth — whether users love the product enough to tell others about it."},
+    {q:"A feature that shows linear improvement in satisfaction as it gets better is classified in the Kano Model as:",options:["Basic feature","Performance feature","Excitement feature","Reverse feature"],answer:1,session:1,explanation:"Performance features have a linear relationship — the better they are, the more satisfied users become (e.g., battery life, storage space, speed)."},
+    {q:"The HEART framework's 'Engagement' metric typically tracks:",options:["Number of customer support tickets","Frequency and depth of user interaction with the product","Employee engagement scores","The number of A/B tests running simultaneously"],answer:1,session:1,explanation:"Engagement measures how actively users interact with the product — session frequency, time spent, features used, actions taken per session."},
+    {q:"In a large enterprise, a PM's role typically involves MORE of:",options:["Writing production code and fixing bugs","Stakeholder management, cross-team alignment, and navigating organizational complexity","Doing all the user research personally without any support team","Designing the UI in Figma themselves"],answer:1,session:1,explanation:"Enterprise PMs spend significant time managing stakeholders, aligning multiple teams, navigating politics, and coordinating across a complex organization."},
+    {q:"Slack is primarily valuable to a PM for:",options:["Creating wireframes and prototypes","Real-time team communication, quick decisions, and cross-functional coordination","Writing SQL queries against the database","Tracking sprint velocity and burndown charts"],answer:1,session:2,explanation:"Slack enables real-time communication — PMs use it for quick questions, decisions, cross-team coordination, and staying connected with stakeholders."},
+    {q:"Which combination of tools represents a typical PM tech stack?",options:["Photoshop, Excel, Notepad","Jira for tasks, Figma for design review, Slack for communication, Notion for docs","AutoCAD, MATLAB, SAP","Final Cut Pro, Audacity, WordPress"],answer:1,session:2,explanation:"A modern PM stack: Jira (task management), Figma (design collaboration), Slack (communication), Notion (documentation). Each tool serves a distinct purpose."},
+    {q:"Ethnographic research (observing users in their natural environment) is MOST valuable when:",options:["You need to quickly validate a specific UI layout","You want to understand the full context of how users behave in real life, including things they don't consciously notice","You need statistically significant data from thousands of users","You want to test two versions of a landing page"],answer:1,session:3,explanation:"Ethnographic research reveals behaviors, workarounds, and environmental factors that users themselves may not be aware of or think to mention in interviews."},
+    {q:"The key difference between primary and secondary research is:",options:["Primary research is more important than secondary","Primary research involves collecting new data directly; secondary research uses existing data from other sources","Primary research is faster than secondary","Secondary research is always more accurate"],answer:1,session:3,explanation:"Primary = you collect new data (interviews, surveys, observation). Secondary = you analyze existing data (reports, competitor analysis, market studies)."},
+    {q:"In the NPD process, user research at the 'Testing/Validation' stage helps to:",options:["Generate the initial idea for the product","Determine the marketing budget","Verify that the solution actually solves the user's problem before full-scale launch","Choose the technology stack for development"],answer:2,session:3,explanation:"At the testing stage, research validates whether the built solution actually works for users — catching issues before committing to full-scale launch."},
+    {q:"The 'Five Whys' technique in user interviews is used to:",options:["Ask exactly five questions and then end the interview","Dig deeper into root causes by repeatedly asking 'why' to move past surface-level answers","Validate five different product features","Interview exactly five users per research round"],answer:1,session:4,explanation:"The Five Whys technique peels back layers — each 'why' takes you deeper from the symptom toward the root cause of a user's behavior or frustration."},
+    {q:"During an interview, active listening means:",options:["Preparing your next question while the user is still talking","Fully focusing on the user's words, pausing before responding, and following up on what they actually said","Recording the interview so you can listen later","Reading from a fixed script without deviation"],answer:1,session:4,explanation:"Active listening means giving full attention, processing what the user says, pausing thoughtfully, and following up on interesting threads rather than rushing to the next scripted question."},
+    {q:"The main difference between an Empathy Map and a User Persona is:",options:["They are exactly the same thing with different names","An Empathy Map captures raw research observations (Says/Thinks/Does/Feels) while a Persona is a synthesized, composite character profile","Empathy Maps are only used in Design Thinking while Personas are used in Agile","Empathy Maps focus on demographics while Personas focus on behavior"],answer:1,session:5,explanation:"Empathy Maps organize raw research data into quadrants. Personas synthesize multiple empathy maps and research into a fictional but representative character with goals, needs, and context."},
+    {q:"In affinity clustering, what should you do when an observation could fit into multiple groups?",options:["Delete the observation since it's ambiguous","Place it in the group where it adds the most unique insight, or duplicate it if it reveals a connection between themes","Always place it in the first group you created","Ask the user to clarify which group it belongs to"],answer:1,session:5,explanation:"Some observations bridge themes — place them where they add the most insight, or duplicate them. This can reveal important connections between different user needs."},
+    {q:"A persona's 'goals' should describe:",options:["The company's revenue targets for the quarter","What the user is ultimately trying to achieve in the context of the problem you're solving","The engineering team's sprint goals","The PM's career objectives"],answer:1,session:5,explanation:"Persona goals are what the user wants to accomplish — they guide product decisions by keeping the team focused on user outcomes, not business metrics."},
+    {q:"When conducting a competitive teardown, you should analyze:",options:["Only companies that have the exact same business model","Both direct competitors (same product type) and indirect competitors (different solution to the same need)","Only companies that are larger than yours","Only startups in your geographic area"],answer:1,session:6,explanation:"A thorough teardown examines both direct competitors (same category) and indirect ones (different solutions to the same user need) to identify the full competitive landscape."},
+    {q:"In SWOT, an internal 'Strength' could be:",options:["A new government regulation favoring your industry","A strong engineering team with deep domain expertise","A competitor launching a similar product","A global economic downturn"],answer:1,session:6,explanation:"Strengths are INTERNAL advantages — things within the organization's control like strong team, proprietary technology, brand loyalty, or efficient processes."},
+    {q:"A Single-Feature MVP involves:",options:["Building the entire product but only releasing it to a small group","Building and launching only the one core feature that delivers the product's primary value","Creating a PowerPoint presentation about the product","Manually providing the service without any technology"],answer:1,session:7,explanation:"A Single-Feature MVP strips the product to its one essential function — proving that core value proposition works before adding complexity."},
+    {q:"The PRIMARY risk of making an MVP too minimal is:",options:["It will cost too much to build","Users won't understand the value proposition, and you'll get misleading negative feedback","The engineering team will be bored","Investors will be impressed"],answer:1,session:7,explanation:"If an MVP is too stripped down, users can't grasp the value — their negative feedback reflects the incomplete experience, not the underlying idea. You learn nothing useful."},
+    {q:"A customer journey map in Design Thinking helps PMs by:",options:["Listing all the features competitors have","Visualizing the user's end-to-end experience, highlighting pain points, emotions, and opportunities at each touchpoint","Calculating the lifetime value of a customer","Scheduling team meetings for the sprint"],answer:1,session:8,explanation:"Journey maps show the full user experience step by step — what they do, think, and feel at each touchpoint — revealing where friction and opportunities exist."}
+  ],
+  subjective: [
+    {q:"You are the PM for a ride-sharing app in a mid-sized Indian city. Driver cancellation rates have increased from 8% to 22% in 3 months. Design a research plan using TWO methods to diagnose why drivers are cancelling. For each method, explain: what you would do, who you would research (drivers, riders, or both), and what specific insights you expect.",session:"3 & 4",marks:5,tips:"Focus on DRIVER-side research since they're the ones cancelling. Consider: analytics (which routes/times/distances get cancelled?) + driver interviews (why are they cancelling?). Show how quant data helps you target the right drivers to interview."},
+    {q:"You are building a mental wellness app for working professionals. From 10 interviews you gathered: 'I don't have time for meditation', 'I feel silly using a wellness app at work', 'I just want to sleep better', 'I tried Headspace but stopped after a week.' Create an Empathy Map and persona. Identify TWO latent needs hidden beneath what users explicitly said.",session:"5",marks:5,tips:"The empathy map should capture the stigma around wellness at work (Feels/Thinks). Persona should reflect a working professional. Latent needs might include: 'I need permission to prioritize myself' or 'I need wellness that doesn't feel like work'."},
+    {q:"You have an idea for a 'local home chef' marketplace where home cooks can sell meals to neighbors. Compare a Concierge MVP vs. a Landing Page MVP for this idea. For each: describe what you would build, what metrics you would track, and what risks remain. Recommend one and justify.",session:"7",marks:5,tips:"Concierge = you personally coordinate between cooks and buyers, take orders via WhatsApp, deliver food. Landing Page = page showing the concept with 'Pre-order' or 'Join waitlist' CTA. Discuss: Concierge tests actual demand + unit economics but doesn't scale. Landing Page tests interest but not whether people will actually pay."},
+    {q:"Apply Design Thinking to: 'Senior citizens in urban India struggle to access government services (Aadhaar, pension, ration card) because most processes have moved online.' Walk through all five stages with concrete actions and outputs relevant to this specific population.",session:"8",marks:5,tips:"Empathize should involve observing seniors at CSCs or government offices (not just digital interviews — many seniors aren't comfortable online). Define should surface a specific pain point. Ideate should consider accessibility (large text, voice, language). Prototype should be realistic for this audience."}
+  ]
+},
+4: {
+  mcq: [
+    {q:"A Platform PM at a company like Google or Amazon primarily focuses on:",options:["Creating TV advertisements","Building internal tools, APIs, or infrastructure that other teams build on top of","Personally responding to every customer support ticket","Managing office supplies and facilities"],answer:1,session:1,explanation:"Platform PMs build internal infrastructure, APIs, and tools that enable other product teams to build faster — they have other teams as their 'users'."},
+    {q:"In AARRR, the best metric to track at the 'Acquisition' stage is:",options:["Monthly recurring revenue","Number of new users visiting or signing up via each channel","Average time spent per session","Number of features shipped per quarter"],answer:1,session:1,explanation:"Acquisition measures how users find you — tracking sign-ups, visits, or downloads broken down by channel (organic, paid, referral, social)."},
+    {q:"If a Kano 'Excitement' feature becomes expected by all users over time, it becomes a:",options:["Performance feature","Basic (Must-be) feature","Indifferent feature","Reverse feature"],answer:1,session:1,explanation:"Kano features shift over time — today's delighter becomes tomorrow's expectation. Example: smartphone cameras were once delighters, now they're basic expectations."},
+    {q:"The 'H' in HEART stands for 'Happiness' which is typically measured by:",options:["App download count","User satisfaction surveys, NPS scores, or sentiment analysis","Server uptime percentage","Number of bugs fixed per sprint"],answer:1,session:1,explanation:"Happiness is measured through subjective user feedback — satisfaction surveys, Net Promoter Score (NPS), app store ratings, or sentiment analysis."},
+    {q:"A B2B Product Manager differs from a B2C Product Manager primarily in that B2B PMs:",options:["Don't need to care about user experience","Work with fewer, larger customers who have specific enterprise needs and longer sales cycles","Only build mobile apps","Never do user research"],answer:1,session:1,explanation:"B2B PMs work with fewer but larger clients, deal with complex buying committees, longer sales cycles, enterprise requirements (security, compliance), and must balance individual user needs with organizational buyer needs."},
+    {q:"A PM reviewing a product analytics dashboard is MOST likely looking for:",options:["Syntax errors in the codebase","User behavior trends, drop-off points, and feature adoption metrics to inform decisions","The latest social media posts about the company","Employee vacation schedules"],answer:1,session:2,explanation:"Analytics dashboards show PMs how users actually behave — funnels, retention curves, feature adoption, drop-offs — informing what to build or fix next."},
+    {q:"When a PM creates a Product Requirements Document (PRD), they typically use:",options:["Jira or Linear for ticket tracking","Notion, Google Docs, or Confluence for structured documentation","Figma for visual design","GitHub for version control"],answer:1,session:2,explanation:"PRDs are long-form documents — PMs write them in documentation tools like Notion, Google Docs, or Confluence where stakeholders can review and comment."},
+    {q:"A mixed-methods research approach combines:",options:["Two quantitative methods only","Both quantitative (surveys, analytics) and qualitative (interviews, observation) methods for richer insights","Two qualitative methods only","Primary and tertiary research"],answer:1,session:3,explanation:"Mixed methods combine the breadth of quantitative data (what's happening at scale) with the depth of qualitative insights (why it's happening) for a complete picture."},
+    {q:"Diary studies are MOST useful when you want to:",options:["Get quick feedback on a prototype in 30 minutes","Understand user behavior and experiences over an extended period of time in their natural context","Run a controlled lab experiment","Conduct a competitive feature comparison"],answer:1,session:3,explanation:"Diary studies capture experiences over days or weeks — users log their actions, thoughts, and feelings in real-time, revealing patterns that a one-time interview would miss."},
+    {q:"In the NPD process, the 'Concept Testing' stage involves:",options:["Testing the final production-ready product with 10,000 users","Presenting the product concept to potential users to gauge their reaction before building it","Testing the app's load capacity under heavy traffic","Evaluating the team's coding skills"],answer:1,session:3,explanation:"Concept testing presents a product idea (description, sketch, storyboard) to target users to validate interest and collect feedback before investing in development."},
+    {q:"The BEST way to recruit participants for user interviews is to:",options:["Interview only your friends and family members","Recruit people who match your target user profile from relevant channels","Only interview power users who love your product","Post on random social media groups with no targeting"],answer:1,session:4,explanation:"Recruit from your target audience to get relevant insights — using existing user lists, communities, or screening surveys to find people who match your target persona."},
+    {q:"Note-taking during a user interview should:",options:["Replace the need for recording the session","Capture key quotes, observations, and non-verbal cues without interrupting the conversation flow","Include the interviewer's opinions and interpretations in real-time","Only record the user's demographic information"],answer:1,session:4,explanation:"Good notes capture what the user says (key quotes), how they say it (emotion, hesitation), and what they do — all without breaking the conversational flow."},
+    {q:"When building a persona, 'behavioral variables' include:",options:["The user's blood type and shoe size","Frequency of product use, preferred channels, decision-making style, and tech comfort level","The company's stock price","The PM's assumptions about what users want"],answer:1,session:5,explanation:"Behavioral variables describe how users actually interact with products — usage frequency, preferred communication channels, decision patterns, and technology comfort level."},
+    {q:"The 'Jobs to Be Done' (JTBD) framework helps PMs understand:",options:["Which employees to hire for the team","What underlying 'job' or outcome the user is trying to accomplish when they 'hire' a product","How to structure the engineering team's sprints","The product's technology architecture"],answer:1,session:5,explanation:"JTBD says users 'hire' products to get a job done. Understanding the job (not just features) reveals what users really need — 'I hire a milkshake to make my morning commute less boring.'"},
+    {q:"Proto-personas differ from research-based personas because they are:",options:["More accurate and detailed","Based on the team's assumptions and hypotheses rather than actual user research data","Only used in enterprise products","Created by the engineering team exclusively"],answer:1,session:5,explanation:"Proto-personas are quick, assumption-based sketches created before research to align the team's initial hypotheses. They MUST be validated and refined with actual research."},
+    {q:"A prioritization framework like RICE (Reach, Impact, Confidence, Effort) helps PMs:",options:["Design the product's user interface","Score and rank product opportunities objectively to decide what to build first","Write better code","Manage the company's finances"],answer:1,session:6,explanation:"RICE scores each opportunity by Reach (how many users), Impact (how much value), Confidence (how sure are you), and Effort (how much work) — making prioritization more objective."},
+    {q:"Blue Ocean Strategy suggests that companies should:",options:["Compete aggressively in existing, crowded markets","Create new market space where competition is irrelevant rather than fighting over existing demand","Copy exactly what the market leader does","Only build products for existing customers"],answer:1,session:6,explanation:"Blue Ocean Strategy means creating uncontested market space (a 'blue ocean') rather than competing in an existing, crowded 'red ocean' — making competition irrelevant."},
+    {q:"A 'Landing Page MVP' tests:",options:["Whether the full product works end-to-end","Whether enough people are interested in the concept to sign up, click, or pre-order before anything is built","The product's load capacity and server performance","How well the engineering team can collaborate"],answer:1,session:7,explanation:"A Landing Page MVP tests top-of-funnel interest — is the value proposition compelling enough for people to take action (sign up, click CTA, pre-order)?"},
+    {q:"The biggest advantage of a Concierge MVP over other MVP types is:",options:["It requires no human effort","You learn deeply about user needs and pain points through direct, manual service delivery","It scales easily to millions of users","It requires the least amount of time"],answer:1,session:7,explanation:"Concierge MVPs give you the deepest learning — by personally serving each customer, you discover nuances, edge cases, and real pain points that no other MVP type reveals."},
+    {q:"In Design Thinking, the 'Ideate' stage uses techniques like brainstorming and 'How Might We' questions to:",options:["Immediately build the final product","Generate a wide range of possible solutions without judging feasibility too early","Skip user research and go straight to development","Create the financial model for the business"],answer:1,session:8,explanation:"Ideation is about divergent thinking — generating as many ideas as possible (quantity over quality), deferring judgment, and building on each other's ideas before converging on the best ones."}
+  ],
+  subjective: [
+    {q:"You are the PM for an ed-tech app used by school teachers in rural India. Teachers report that only 30% of their students are completing assigned homework on the app. Design a research plan using at least TWO methods to understand why. Consider the unique constraints of rural India (limited internet, shared devices, parental involvement).",session:"3 & 4",marks:5,tips:"Methods should account for the rural context — e.g., field observation at schools + phone interviews with parents (since students share devices). Acknowledge constraints: low bandwidth, feature phones, parents' digital literacy. Don't suggest methods that assume reliable internet."},
+    {q:"A team is building a hyperlocal grocery delivery app for tier-2 Indian cities. From research they found: users say 'I want everything in 10 minutes', but they also say 'I don't trust the quality of vegetables ordered online.' Create an Empathy Map, a persona, and explain the tension between the stated need (speed) and the latent need (trust/quality). How would you resolve this tension in the product?",session:"5",marks:5,tips:"The tension is key: speed vs. trust. Empathy map should capture both. Persona should reflect a tier-2 city resident. Resolution could be: show freshness photos, allow returns, display local sourcing, etc. Don't just pick one need — address BOTH."},
+    {q:"You want to test a 'peer-to-peer skill exchange' platform where people trade skills (e.g., someone teaches guitar in exchange for cooking lessons). Compare a Wizard of Oz MVP vs. a Single-Feature MVP. For each: what exactly would you build, what hypothesis does it test, and what would make you decide to proceed or pivot?",session:"7",marks:5,tips:"Wizard of Oz = build a matching interface but manually pair people behind the scenes. Tests: will people actually show up for exchanges? Single-Feature = build only the matching algorithm, skip messaging/reviews. Tests: can the algorithm find good matches? Define clear go/no-go criteria for each."},
+    {q:"Apply Design Thinking to: 'Street food vendors in Indian cities want to grow their customer base but have no digital presence and limited tech skills.' Walk through all five stages with actions and outputs that are realistic for this user group. Consider: most vendors may not speak English, may not own a smartphone, and are cash-dependent.",session:"8",marks:5,tips:"Empathize must involve going to the actual street vendors (not sending online surveys). Define should identify a specific, solvable pain point. Ideate should consider offline-first or assisted solutions. Prototype should be testable with low-tech users (maybe a laminated QR code or a WhatsApp-based system). Be realistic about constraints."}
+  ]
+}
+};
 
-const SUBJECTIVE = [
-  {
-    q: "You are the PM for a food delivery app that has seen a 20% drop in repeat orders over the last quarter. Describe, step by step, how you would use at least TWO research methods (e.g., interviews, surveys, observation) to diagnose the root cause. Explain why you chose each method and what kind of insights you expect from each.",
-    session: "3 & 4",
-    marks: 5,
-    tips: "A strong answer should: (1) Pick two distinct methods — one quantitative (surveys, analytics) and one qualitative (interviews, observation). (2) Explain WHY each method suits this specific problem. (3) Describe what kind of insights each would reveal — e.g., surveys show WHAT is happening at scale, interviews explain WHY. (4) Connect both methods to diagnosing the repeat-order drop specifically."
-  },
-  {
-    q: "You have conducted 8 user interviews for a new fitness tracking app. From your notes, you find that users mention: 'I forget to log my workouts', 'I feel guilty when I miss a day', 'I wish it felt less like a chore.' Create a brief Empathy Map (Says, Thinks, Does, Feels) for this user segment and then write a one-paragraph user persona based on your synthesis.",
-    session: "5",
-    marks: 5,
-    tips: "A strong answer should: (1) Fill all four quadrants of the Empathy Map with distinct, realistic entries — don't repeat the same insight across quadrants. (2) 'Says' = direct quotes, 'Thinks' = internal beliefs, 'Does' = observable behaviors, 'Feels' = emotions. (3) The persona should have a fictional name, demographic context, clear goals, pain points, and be grounded in the empathy map insights. (4) Distinguish between what users SAY they want vs. the deeper underlying need."
-  },
-  {
-    q: "You are launching a new online tutoring platform for college students. Before building the product, you want to validate demand with an MVP. Compare any TWO types of MVPs (e.g., Demo Video, Concierge, Wizard of Oz, Landing Page) — for each, explain what it is, what you would learn from it, and which one you would recommend for this specific case and why.",
-    session: "7",
-    marks: 5,
-    tips: "A strong answer should: (1) Clearly define both MVP types — not just name them, explain how they work. (2) Describe what specific learning each MVP would generate for this tutoring platform scenario. (3) Make a clear recommendation with reasoning tied to the context (college students, online tutoring). (4) Consider trade-offs: cost, time, quality of validation, and risk."
-  },
-  {
-    q: "Apply the Design Thinking framework to this problem: 'College students in small towns struggle to find affordable, reliable transportation to their campus.' Walk through all five stages (Empathize, Define, Ideate, Prototype, Test) and describe one concrete action or output you would produce at each stage.",
-    session: "8",
-    marks: 5,
-    tips: "A strong answer should: (1) Cover ALL five stages — skipping one loses marks. (2) For each stage, name one specific action AND one concrete output (e.g., Empathize: interview 10 students → journey map showing pain points). (3) The outputs should build on each other logically. (4) The Define stage should produce a clear problem statement / How Might We question. (5) Prototype and Test should be realistic — not 'build the full app'."
-  }
-];
+var currentExam, timerInterval, timeLeft, answers, subjectiveAnswers, currentMCQ, currentSub;
 
-let timerInterval;
-let timeLeft = 90 * 60;
-let answers = {};
-let subjectiveAnswers = {};
+var sessionNames = {1:'PM Intro & Frameworks',2:'PM Toolkit',3:'Research & NPD',4:'User Interviews',5:'Empathy & Personas',6:'Competitive Analysis',7:'MVP',8:'Design Thinking'};
 
-function startExam() {
+function startExam(num) {
+  currentExam = num;
+  currentMCQ = EXAMS[num].mcq;
+  currentSub = EXAMS[num].subjective;
+  answers = {};
+  subjectiveAnswers = {};
+  timeLeft = 90 * 60;
   document.getElementById('startScreen').classList.add('hidden');
   document.getElementById('examScreen').classList.remove('hidden');
+  document.getElementById('examTitle').textContent = 'Module 1 Mock Evaluation — Exam ' + num;
+  document.getElementById('mcqContainer').innerHTML = '';
+  document.getElementById('subjectiveContainer').innerHTML = '';
   renderQuestions();
   startTimer();
-  window.scrollTo(0, 0);
+  window.scrollTo(0,0);
 }
 
 function renderQuestions() {
-  const mcqC = document.getElementById('mcqContainer');
-  MCQ.forEach((q, i) => {
-    const card = document.createElement('div');
+  var mcqC = document.getElementById('mcqContainer');
+  currentMCQ.forEach(function(q,i) {
+    var card = document.createElement('div');
     card.className = 'question-card unanswered';
     card.id = 'mcq-' + i;
-    card.innerHTML =
-      '<div class="q-header">' +
-        '<span class="q-number">Q' + (i + 1) + '</span>' +
-        '<span class="q-session">Session ' + q.session + '</span>' +
-      '</div>' +
-      '<p class="q-text">' + q.q + '</p>' +
-      '<div class="options" id="opts-' + i + '">' +
-        q.options.map(function(opt, j) {
-          return '<div class="option" onclick="selectOption(' + i + ',' + j + ',this)">' +
-            '<input type="radio" name="mcq' + i + '" id="mcq' + i + '_' + j + '" value="' + j + '">' +
-            '<label for="mcq' + i + '_' + j + '">' + String.fromCharCode(65 + j) + '. ' + opt + '</label>' +
-          '</div>';
-        }).join('') +
-      '</div>';
+    card.innerHTML = '<div class="q-header"><span class="q-number">Q'+(i+1)+'</span><span class="q-session">Session '+q.session+'</span></div><p class="q-text">'+q.q+'</p><div class="options" id="opts-'+i+'">'+q.options.map(function(opt,j){return '<div class="option" onclick="selectOption('+i+','+j+',this)"><input type="radio" name="mcq'+i+'" id="mcq'+i+'_'+j+'" value="'+j+'"><label for="mcq'+i+'_'+j+'">'+String.fromCharCode(65+j)+'. '+opt+'</label></div>';}).join('')+'</div>';
     mcqC.appendChild(card);
   });
-
-  const subC = document.getElementById('subjectiveContainer');
-  SUBJECTIVE.forEach(function(q, i) {
-    const card = document.createElement('div');
+  var subC = document.getElementById('subjectiveContainer');
+  currentSub.forEach(function(q,i) {
+    var card = document.createElement('div');
     card.className = 'question-card unanswered';
     card.id = 'sub-' + i;
-    card.innerHTML =
-      '<div class="q-header">' +
-        '<span class="q-number">Q' + (MCQ.length + i + 1) + '</span>' +
-        '<span class="q-session">Session ' + q.session + ' &middot; ' + q.marks + ' marks</span>' +
-      '</div>' +
-      '<p class="q-text">' + q.q + '</p>' +
-      '<textarea class="subjective-area" id="subtext-' + i + '" placeholder="Write your answer here..." oninput="subjectiveInput(' + i + ',this)"></textarea>' +
-      '<div class="char-count" id="charCount' + i + '">0 characters</div>';
+    card.innerHTML = '<div class="q-header"><span class="q-number">Q'+(currentMCQ.length+i+1)+'</span><span class="q-session">Session '+q.session+' &middot; '+q.marks+' marks</span></div><p class="q-text">'+q.q+'</p><textarea class="subjective-area" id="subtext-'+i+'" placeholder="Write your answer here..." oninput="subjectiveInput('+i+',this)"></textarea><div class="char-count" id="charCount'+i+'">0 characters</div>';
     subC.appendChild(card);
   });
 }
 
-function selectOption(qIndex, optIndex, el) {
-  var card = document.getElementById('mcq-' + qIndex);
+function selectOption(qi,oi,el) {
+  var card = document.getElementById('mcq-'+qi);
   var opts = card.querySelectorAll('.option');
-  for (var k = 0; k < opts.length; k++) opts[k].classList.remove('selected');
+  for(var k=0;k<opts.length;k++) opts[k].classList.remove('selected');
   el.classList.add('selected');
   el.querySelector('input').checked = true;
-  answers[qIndex] = optIndex;
+  answers[qi] = oi;
   card.className = 'question-card answered';
   updateProgress();
 }
 
-function subjectiveInput(qIndex, textarea) {
-  subjectiveAnswers[qIndex] = textarea.value;
-  var card = document.getElementById('sub-' + qIndex);
-  card.className = textarea.value.trim() ? 'question-card answered' : 'question-card unanswered';
-  document.getElementById('charCount' + qIndex).textContent = textarea.value.length + ' characters';
+function subjectiveInput(qi,ta) {
+  subjectiveAnswers[qi] = ta.value;
+  document.getElementById('sub-'+qi).className = ta.value.trim() ? 'question-card answered' : 'question-card unanswered';
+  document.getElementById('charCount'+qi).textContent = ta.value.length + ' characters';
   updateProgress();
 }
 
 function updateProgress() {
-  var mcqAnswered = Object.keys(answers).length;
-  var subAnswered = 0;
-  for (var k in subjectiveAnswers) {
-    if (subjectiveAnswers[k] && subjectiveAnswers[k].trim()) subAnswered++;
-  }
-  var total = mcqAnswered + subAnswered;
-  document.getElementById('progressInfo').textContent = total + ' / 24 answered';
-  document.getElementById('progressBar').style.width = (total / 24 * 100) + '%';
+  var mc = Object.keys(answers).length;
+  var sc = 0;
+  for(var k in subjectiveAnswers) if(subjectiveAnswers[k] && subjectiveAnswers[k].trim()) sc++;
+  var t = mc + sc;
+  document.getElementById('progressInfo').textContent = t + ' / 24 answered';
+  document.getElementById('progressBar').style.width = (t/24*100) + '%';
 }
 
 function startTimer() {
   updateTimerDisplay();
-  timerInterval = setInterval(function() {
+  timerInterval = setInterval(function(){
     timeLeft--;
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      submitExam();
-      return;
-    }
+    if(timeLeft<=0){clearInterval(timerInterval);submitExam();return;}
     updateTimerDisplay();
-  }, 1000);
+  },1000);
 }
 
 function updateTimerDisplay() {
-  var h = Math.floor(timeLeft / 3600);
-  var m = Math.floor((timeLeft % 3600) / 60);
-  var s = timeLeft % 60;
-  var display = document.getElementById('timerDisplay');
-  display.textContent = (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-  display.className = 'timer-clock' + (timeLeft <= 300 ? ' danger' : timeLeft <= 600 ? ' warning' : '');
+  var h=Math.floor(timeLeft/3600),m=Math.floor((timeLeft%3600)/60),s=timeLeft%60;
+  var d=document.getElementById('timerDisplay');
+  d.textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  d.className='timer-clock'+(timeLeft<=300?' danger':timeLeft<=600?' warning':'');
 }
 
 function submitExam() {
-  if (!confirm('Are you sure you want to submit? You cannot change your answers after this.')) return;
+  if(!confirm('Submit? You cannot change answers after this.')) return;
   clearInterval(timerInterval);
   showResults();
 }
 
 function showResults() {
-  var correctCount = 0, incorrectCount = 0, skippedCount = 0;
-  var mcqScore = 0;
-  var sessionScores = {};
+  var cc=0,ic=0,sk=0,score=0;
+  var ss={};for(var s=1;s<=8;s++) ss[s]={c:0,t:0};
+  var wrongQs = [];
 
-  for (var s = 1; s <= 8; s++) sessionScores[s] = { correct: 0, total: 0 };
-
-  MCQ.forEach(function(q, i) {
-    var card = document.getElementById('mcq-' + i);
-    var optsDiv = document.getElementById('opts-' + i);
-    var optEls = optsDiv.querySelectorAll('.option');
-
-    sessionScores[q.session].total++;
-
-    for (var k = 0; k < optEls.length; k++) {
-      optEls[k].classList.add('disabled');
-      optEls[k].setAttribute('onclick', '');
-    }
-
-    var headerDiv = card.querySelector('.q-header');
-    var badge = document.createElement('span');
-    badge.className = 'result-badge';
-
-    if (answers[i] === undefined) {
-      skippedCount++;
-      card.className = 'question-card result-skipped';
-      badge.classList.add('skipped');
-      badge.textContent = 'Skipped (0)';
-      optEls[q.answer].classList.add('correct-answer');
-    } else if (answers[i] === q.answer) {
-      correctCount++;
-      mcqScore += 4;
-      sessionScores[q.session].correct++;
-      card.className = 'question-card result-correct';
-      badge.classList.add('correct');
-      badge.textContent = 'Correct (+4)';
-      optEls[q.answer].classList.add('correct-answer');
-    } else {
-      incorrectCount++;
-      mcqScore -= 1;
-      card.className = 'question-card result-incorrect';
-      badge.classList.add('incorrect');
-      badge.textContent = 'Wrong (−1)';
-      optEls[answers[i]].classList.add('wrong-answer');
-      optEls[q.answer].classList.add('correct-answer');
-    }
-
-    headerDiv.querySelector('.q-number').appendChild(badge);
-
-    var explDiv = document.createElement('div');
-    explDiv.className = 'explanation';
-    explDiv.innerHTML = '<strong>Explanation:</strong> ' + q.explanation;
-    card.appendChild(explDiv);
+  currentMCQ.forEach(function(q,i){
+    var card=document.getElementById('mcq-'+i);
+    var optsDiv=document.getElementById('opts-'+i);
+    var optEls=optsDiv.querySelectorAll('.option');
+    ss[q.session].t++;
+    for(var k=0;k<optEls.length;k++){optEls[k].classList.add('disabled');optEls[k].setAttribute('onclick','');}
+    var badge=document.createElement('span');badge.className='result-badge';
+    if(answers[i]===undefined){sk++;card.className='question-card result-skipped';badge.classList.add('skipped');badge.textContent='Skipped (0)';optEls[q.answer].classList.add('correct-answer');wrongQs.push({q:q,i:i,status:'skipped'});}
+    else if(answers[i]===q.answer){cc++;score+=4;ss[q.session].c++;card.className='question-card result-correct';badge.classList.add('correct');badge.textContent='Correct (+4)';optEls[q.answer].classList.add('correct-answer');}
+    else{ic++;score-=1;card.className='question-card result-incorrect';badge.classList.add('incorrect');badge.textContent='Wrong (−1)';optEls[answers[i]].classList.add('wrong-answer');optEls[q.answer].classList.add('correct-answer');wrongQs.push({q:q,i:i,status:'wrong',picked:answers[i]});}
+    card.querySelector('.q-number').appendChild(badge);
+    var exp=document.createElement('div');exp.className='explanation';exp.innerHTML='<strong>Explanation:</strong> '+q.explanation;card.appendChild(exp);
   });
 
-  SUBJECTIVE.forEach(function(q, i) {
-    var textarea = document.getElementById('subtext-' + i);
-    textarea.disabled = true;
-    var card = document.getElementById('sub-' + i);
-
-    var tipDiv = document.createElement('div');
-    tipDiv.className = 'sub-tip';
-    tipDiv.innerHTML = '<strong>Evaluation criteria:</strong> ' + q.tips;
-    card.appendChild(tipDiv);
+  currentSub.forEach(function(q,i){
+    document.getElementById('subtext-'+i).disabled=true;
+    var tip=document.createElement('div');tip.className='sub-tip';tip.innerHTML='<strong>Evaluation criteria:</strong> '+q.tips;
+    document.getElementById('sub-'+i).appendChild(tip);
   });
 
-  if (mcqScore < 0) mcqScore = 0;
+  if(score<0) score=0;
+  document.querySelector('.timer-bar').style.display='none';
+  var pct=Math.round(cc/20*100);
 
-  var timerBar = document.querySelector('.timer-bar');
-  timerBar.style.display = 'none';
+  var sc=document.createElement('div');sc.className='score-card';
+  sc.innerHTML='<h2>Exam '+currentExam+' Results</h2><div class="score-big">'+score+' <span>/ 80</span></div><p style="color:var(--text-muted);font-size:.85rem;margin-top:4px;">MCQ Score (Subjective graded separately)</p><div class="score-row"><div class="score-item"><div class="value green">'+cc+'</div><div class="label">Correct</div></div><div class="score-item"><div class="value red">'+ic+'</div><div class="label">Incorrect</div></div><div class="score-item"><div class="value amber">'+sk+'</div><div class="label">Skipped</div></div><div class="score-item"><div class="value">'+pct+'%</div><div class="label">Accuracy</div></div></div>';
 
-  var scoreCard = document.createElement('div');
-  scoreCard.className = 'score-card';
+  var shtml='<div style="margin-top:24px;text-align:left;"><p style="font-weight:600;font-size:.85rem;margin-bottom:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;">Session-wise Breakdown</p><div class="session-grid">';
+  for(var s=1;s<=8;s++){var x=ss[s];if(x.t===0)continue;var sp=Math.round(x.c/x.t*100);var cl=sp>=75?'strong':sp>=50?'ok':'weak';shtml+='<div class="session-chip '+cl+'"><span>S'+s+': '+sessionNames[s]+'</span><span class="s-score">'+x.c+'/'+x.t+'</span></div>';}
+  shtml+='</div></div>';
+  sc.innerHTML+=shtml;
 
-  var pct = Math.round(mcqScore / 80 * 100);
-  var grade = pct >= 80 ? 'Excellent' : pct >= 60 ? 'Good' : pct >= 40 ? 'Needs Work' : 'Review Sessions';
+  // Store wrong questions for study guide
+  window._wrongQs = wrongQs;
+  window._sessionScores = ss;
+  window._mcqScore = score;
+  window._cc = cc; window._ic = ic; window._sk = sk;
 
-  scoreCard.innerHTML =
-    '<h2>Your Results</h2>' +
-    '<div class="score-big">' + mcqScore + ' <span>/ 80</span></div>' +
-    '<p style="color:var(--text-muted);font-size:0.85rem;margin-top:4px;">MCQ Score (Subjective graded separately)</p>' +
-    '<div class="score-row">' +
-      '<div class="score-item"><div class="value green">' + correctCount + '</div><div class="label">Correct</div></div>' +
-      '<div class="score-item"><div class="value red">' + incorrectCount + '</div><div class="label">Incorrect</div></div>' +
-      '<div class="score-item"><div class="value amber">' + skippedCount + '</div><div class="label">Skipped</div></div>' +
-      '<div class="score-item"><div class="value">' + pct + '%</div><div class="label">Accuracy</div></div>' +
+  var btns='<div style="display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap;">'+
+    '<button class="retake-btn" onclick="location.reload()">All Exams</button>'+
+    '<button class="retake-btn" style="background:var(--correct);" onclick="downloadMD()">Download Answers (.md)</button>'+
+    '<button class="retake-btn" style="background:var(--option-border-selected);" onclick="downloadStudyGuide()">Study Guide (.md)</button>'+
     '</div>';
 
-  var sessionNames = {
-    1: 'PM Intro & Frameworks',
-    2: 'PM Toolkit',
-    3: 'Research & NPD',
-    4: 'User Interviews',
-    5: 'Empathy & Personas',
-    6: 'Competitive Analysis',
-    7: 'MVP',
-    8: 'Design Thinking'
-  };
-
-  var sessionHTML = '<div style="margin-top:24px;text-align:left;">' +
-    '<p style="font-weight:600;font-size:0.85rem;margin-bottom:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Session-wise Breakdown</p>' +
-    '<div class="session-grid">';
-
-  for (var s = 1; s <= 8; s++) {
-    var sc = sessionScores[s];
-    if (sc.total === 0) continue;
-    var sPct = Math.round(sc.correct / sc.total * 100);
-    var cls = sPct >= 75 ? 'strong' : sPct >= 50 ? 'ok' : 'weak';
-    sessionHTML += '<div class="session-chip ' + cls + '">' +
-      '<span>S' + s + ': ' + sessionNames[s] + '</span>' +
-      '<span class="s-score">' + sc.correct + '/' + sc.total + '</span>' +
-    '</div>';
+  if(currentExam < 4){
+    btns += '<div style="margin-top:12px;"><span class="next-exam-link" onclick="startExam('+(currentExam+1)+')">Next: Exam '+(currentExam+1)+' &rarr;</span></div>';
   }
 
-  sessionHTML += '</div></div>';
-  scoreCard.innerHTML += sessionHTML;
+  sc.innerHTML += btns;
 
-  scoreCard.innerHTML += sessionHTML;
-
-  var btnRow = '<div style="display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap;">' +
-    '<button class="retake-btn" onclick="location.reload()">Retake Evaluation</button>' +
-    '<button class="retake-btn" style="background:var(--correct);" onclick="downloadMD()">Download Answers (.md)</button>' +
-  '</div>';
-  scoreCard.innerHTML += btnRow;
-
-  var container = document.querySelector('.container');
-  var header = container.querySelector('.exam-header');
-  header.insertAdjacentElement('afterend', scoreCard);
-
-  var submitSection = document.querySelector('.submit-section');
-  submitSection.classList.add('hidden');
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  var container=document.querySelector('.container');
+  container.querySelector('.exam-header').insertAdjacentElement('afterend',sc);
+  document.querySelector('.submit-section').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function generateMD() {
-  var timeTaken = Math.round((90 * 60 - timeLeft) / 60);
-  var md = '# Module 1 Mock Evaluation — Results\n\n';
-  md += '**Date:** ' + new Date().toLocaleDateString('en-IN', {day:'numeric',month:'long',year:'numeric'}) + '\n';
-  md += '**Time Taken:** ~' + timeTaken + ' minutes of 90\n\n';
-
-  var correctCount = 0, incorrectCount = 0, skippedCount = 0, mcqScore = 0;
-  MCQ.forEach(function(q, i) {
-    if (answers[i] === undefined) { skippedCount++; }
-    else if (answers[i] === q.answer) { correctCount++; mcqScore += 4; }
-    else { incorrectCount++; mcqScore -= 1; }
+  var timeTaken=Math.round((90*60-timeLeft)/60);
+  var md='# Module 1 Mock Evaluation — Exam '+currentExam+' Results\n\n';
+  md+='**Date:** '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+'\n';
+  md+='**Time Taken:** ~'+timeTaken+' minutes of 90\n\n';
+  md+='## Score: '+window._mcqScore+'/80 (MCQ) | Correct: '+window._cc+' | Wrong: '+window._ic+' | Skipped: '+window._sk+' | Accuracy: '+Math.round(window._cc/20*100)+'%\n\n---\n\n';
+  md+='## Section A — MCQ Answers\n\n';
+  currentMCQ.forEach(function(q,i){
+    var sel=answers[i],ok=sel===q.answer,st=sel===undefined?'SKIPPED':ok?'CORRECT (+4)':'WRONG (-1)';
+    md+='**Q'+(i+1)+'.** '+q.q+'\n';
+    md+='- **Your answer:** '+(sel!==undefined?String.fromCharCode(65+sel)+'. '+q.options[sel]:'Unanswered')+'\n';
+    if(!ok) md+='- **Correct answer:** '+String.fromCharCode(65+q.answer)+'. '+q.options[q.answer]+'\n';
+    md+='- **Result:** '+st+'\n- **Explanation:** '+q.explanation+'\n\n';
   });
-  if (mcqScore < 0) mcqScore = 0;
-
-  md += '## Score Summary\n\n';
-  md += '- **MCQ Score:** ' + mcqScore + '/80\n';
-  md += '- **Correct:** ' + correctCount + ' | **Incorrect:** ' + incorrectCount + ' | **Skipped:** ' + skippedCount + '\n';
-  md += '- **Accuracy:** ' + Math.round(correctCount / 20 * 100) + '%\n\n';
-
-  md += '---\n\n## Section A — MCQ Answers\n\n';
-  MCQ.forEach(function(q, i) {
-    var sel = answers[i];
-    var isCorrect = sel === q.answer;
-    var status = sel === undefined ? 'SKIPPED' : isCorrect ? 'CORRECT (+4)' : 'WRONG (-1)';
-    md += '**Q' + (i+1) + '.** ' + q.q + '\n';
-    md += '- **Your answer:** ' + (sel !== undefined ? String.fromCharCode(65 + sel) + '. ' + q.options[sel] : 'Unanswered') + '\n';
-    if (!isCorrect) {
-      md += '- **Correct answer:** ' + String.fromCharCode(65 + q.answer) + '. ' + q.options[q.answer] + '\n';
-    }
-    md += '- **Result:** ' + status + '\n';
-    md += '- **Explanation:** ' + q.explanation + '\n\n';
+  md+='---\n\n## Section B — Subjective Answers\n\n';
+  currentSub.forEach(function(q,i){
+    md+='### Q'+(currentMCQ.length+i+1)+' (Session '+q.session+', '+q.marks+' marks)\n\n**Question:** '+q.q+'\n\n**Your Answer:**\n\n';
+    var a=subjectiveAnswers[i];md+=(a&&a.trim()?a.trim():'_No answer provided._')+'\n\n**Evaluation criteria:** '+q.tips+'\n\n---\n\n';
   });
+  return md;
+}
 
-  md += '---\n\n## Section B — Subjective Answers\n\n';
-  SUBJECTIVE.forEach(function(q, i) {
-    md += '### Q' + (MCQ.length + i + 1) + ' (Session ' + q.session + ', ' + q.marks + ' marks)\n\n';
-    md += '**Question:** ' + q.q + '\n\n';
-    md += '**Your Answer:**\n\n';
-    var ans = subjectiveAnswers[i];
-    md += ans && ans.trim() ? ans.trim() : '_No answer provided._';
-    md += '\n\n**Evaluation criteria:** ' + q.tips + '\n\n---\n\n';
-  });
+function generateStudyGuide() {
+  var wrongQs = window._wrongQs || [];
+  var ss = window._sessionScores || {};
+  var md = '# Module 1 Study Guide — Custom for Exam '+currentExam+'\n\n';
+  md += '_Generated from your mock evaluation results_\n\n';
+  md += '**MCQ Score:** '+window._mcqScore+'/80 | **Accuracy:** '+Math.round(window._cc/20*100)+'%\n\n';
+
+  // Session breakdown
+  md += '## Session-wise Performance\n\n';
+  md += '| Session | Topic | Score | Status |\n|---------|-------|-------|--------|\n';
+  for(var s=1;s<=8;s++){
+    var x=ss[s];if(!x||x.t===0) continue;
+    var sp=Math.round(x.c/x.t*100);
+    var st=sp>=75?'Strong':sp>=50?'Needs review':'Weak — focus here';
+    md+='| S'+s+' | '+sessionNames[s]+' | '+x.c+'/'+x.t+' ('+sp+'%) | '+st+' |\n';
+  }
+
+  // Weak sessions
+  var weakSessions=[];
+  for(var s=1;s<=8;s++){var x=ss[s];if(x&&x.t>0&&Math.round(x.c/x.t*100)<75) weakSessions.push(s);}
+
+  if(weakSessions.length > 0){
+    md += '\n---\n\n## Topics to Revise (You Got These Wrong)\n\n';
+    wrongQs.forEach(function(wq){
+      var q=wq.q;
+      md+='### Q'+(wq.i+1)+' (Session '+q.session+' — '+sessionNames[q.session]+')\n\n';
+      md+='**Question:** '+q.q+'\n\n';
+      if(wq.status==='wrong'){
+        md+='**You chose:** '+String.fromCharCode(65+wq.picked)+'. '+q.options[wq.picked]+' ❌\n\n';
+      } else {
+        md+='**You skipped this question.**\n\n';
+      }
+      md+='**Correct answer:** '+String.fromCharCode(65+q.answer)+'. '+q.options[q.answer]+' ✅\n\n';
+      md+='**Why:** '+q.explanation+'\n\n---\n\n';
+    });
+  }
+
+  // Key concepts per weak session
+  md+='\n## Key Concepts to Review\n\n';
+  var concepts = {
+    1: '### Session 1: PM Intro & Frameworks\n\n- **AARRR**: Acquisition → Activation → Retention → Revenue → Referral\n- **HEART**: Happiness, Engagement, Adoption, Retention, Task success\n- **Kano Model**: Basic (must-have), Performance (more=better), Excitement (unexpected delight)\n- PM types: Technical PM, Growth PM, Platform PM, B2B PM, B2C PM\n- Startup PM = generalist; Enterprise PM = specialist\n',
+    2: '### Session 2: PM Toolkit\n\n- **Jira** = task tracking, sprints, backlog\n- **Figma** = UI/UX design, prototyping\n- **Slack** = real-time communication\n- **Notion** = documentation, PRDs, wikis\n- PMs do NOT write code or manage standups\n',
+    3: '### Session 3: Research & NPD\n\n- **Interviews** = qualitative, answers WHY\n- **Surveys** = quantitative, answers WHAT at scale\n- **Observation** = what users actually DO (not say)\n- **A/B testing** = compare options on live product\n- Research happens at ALL stages of NPD, not just one\n- Primary research = new data you collect; Secondary = existing data from others\n',
+    4: '### Session 4: User Interviews\n\n- Ask open-ended questions ("Tell me about a time when...")\n- NEVER suggest solutions in the question\n- Leading questions → confirmation bias\n- Use "Five Whys" to dig to root cause\n- Active listening: pause, follow up, don\'t rush to next question\n',
+    5: '### Session 5: Empathy Maps, Affinity & Personas\n\n- **Empathy Map**: Says (quotes) | Thinks (beliefs) | Does (actions) | Feels (emotions)\n- **Affinity clustering**: group similar notes → find patterns\n- **Persona**: fictional composite with name, goals, pain points, behaviors\n- Never use real participant names or details\n- Stated needs ≠ Latent needs (deeper, unspoken)\n- **JTBD**: users "hire" products to get a job done\n',
+    6: '### Session 6: Competitive Analysis\n\n- **Direct competitor**: same product, same audience\n- **Indirect competitor**: same NEED, different approach\n- **SWOT**: Strengths/Weaknesses (internal) + Opportunities/Threats (external)\n- Feature comparison matrix: features as rows, competitors as columns\n- **RICE**: Reach × Impact × Confidence / Effort\n',
+    7: '### Session 7: MVP Types\n\n| Type | What | User knows? |\n|------|------|-------------|\n| Landing Page | Page + sign-up CTA | Yes |\n| Demo Video | Video showing concept | Yes |\n| Concierge | Manually do the service | Yes (knows it\'s manual) |\n| Wizard of Oz | Looks automated, human behind scenes | No (thinks it\'s real) |\n| Single Feature | Build only one core feature | Yes |\n\n- MVP scope = minimum needed to test your riskiest assumption\n- Too minimal → users can\'t understand value → misleading feedback\n',
+    8: '### Session 8: Design Thinking\n\n**E-D-I-P-T** ("Every Designer Is Pretty Talented")\n\n1. **Empathize** → interviews, observation → empathy map, journey map\n2. **Define** → frame the problem → "How Might We" statement\n3. **Ideate** → brainstorm solutions → prioritized idea list\n4. **Prototype** → build quick model → paper/digital mockup\n5. **Test** → validate with users → feedback report\n\n- Customer journey map: actions + thoughts + emotions at each touchpoint\n'
+  };
+
+  if(weakSessions.length > 0){
+    weakSessions.forEach(function(s){ if(concepts[s]) md+=concepts[s]+'\n'; });
+  } else {
+    md+='Great job! No weak sessions detected. Here\'s a quick refresher on all topics:\n\n';
+    for(var s=1;s<=8;s++) md+=concepts[s]+'\n';
+  }
+
+  md+='\n---\n\n## Exam Day Reminders\n\n';
+  md+='- MCQ: +4 correct, **−1 wrong**, 0 unanswered. Skip if unsure.\n';
+  md+='- Subjective: use **framework names** (Kano, SWOT, AARRR). Show structure.\n';
+  md+='- Always pick **two distinct research methods** (1 qualitative + 1 quantitative).\n';
+  md+='- Persona = fictional name. Never use real participant details.\n';
+  md+='- Empathy Map: Says ≠ Thinks ≠ Does ≠ Feels. Don\'t repeat across quadrants.\n';
+  md+='- Design Thinking order: **E-D-I-P-T** (Every Designer Is Pretty Talented)\n';
+  md+='- Concierge = user KNOWS it\'s manual. Wizard of Oz = user THINKS it\'s automated.\n';
 
   return md;
 }
 
-function downloadMD() {
-  var md = generateMD();
-  var blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+function downloadFile(content, filename) {
+  var blob = new Blob([content], {type:'text/markdown;charset=utf-8'});
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
-  a.href = url;
-  a.download = 'module1-mock-answers.md';
-  document.body.appendChild(a);
-  a.click();
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
+
+function downloadMD() { downloadFile(generateMD(), 'module1-exam'+currentExam+'-answers.md'); }
+function downloadStudyGuide() { downloadFile(generateStudyGuide(), 'module1-exam'+currentExam+'-study-guide.md'); }
 </script>
 </body>
 </html>
