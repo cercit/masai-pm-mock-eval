@@ -1162,7 +1162,13 @@ function showResults() {
   sessionHTML += '</div></div>';
   scoreCard.innerHTML += sessionHTML;
 
-  scoreCard.innerHTML += '<button class="retake-btn" onclick="location.reload()">Retake Evaluation</button>';
+  scoreCard.innerHTML += sessionHTML;
+
+  var btnRow = '<div style="display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap;">' +
+    '<button class="retake-btn" onclick="location.reload()">Retake Evaluation</button>' +
+    '<button class="retake-btn" style="background:var(--correct);" onclick="downloadMD()">Download Answers (.md)</button>' +
+  '</div>';
+  scoreCard.innerHTML += btnRow;
 
   var container = document.querySelector('.container');
   var header = container.querySelector('.exam-header');
@@ -1172,6 +1178,65 @@ function showResults() {
   submitSection.classList.add('hidden');
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function generateMD() {
+  var timeTaken = Math.round((90 * 60 - timeLeft) / 60);
+  var md = '# Module 1 Mock Evaluation — Results\n\n';
+  md += '**Date:** ' + new Date().toLocaleDateString('en-IN', {day:'numeric',month:'long',year:'numeric'}) + '\n';
+  md += '**Time Taken:** ~' + timeTaken + ' minutes of 90\n\n';
+
+  var correctCount = 0, incorrectCount = 0, skippedCount = 0, mcqScore = 0;
+  MCQ.forEach(function(q, i) {
+    if (answers[i] === undefined) { skippedCount++; }
+    else if (answers[i] === q.answer) { correctCount++; mcqScore += 4; }
+    else { incorrectCount++; mcqScore -= 1; }
+  });
+  if (mcqScore < 0) mcqScore = 0;
+
+  md += '## Score Summary\n\n';
+  md += '- **MCQ Score:** ' + mcqScore + '/80\n';
+  md += '- **Correct:** ' + correctCount + ' | **Incorrect:** ' + incorrectCount + ' | **Skipped:** ' + skippedCount + '\n';
+  md += '- **Accuracy:** ' + Math.round(correctCount / 20 * 100) + '%\n\n';
+
+  md += '---\n\n## Section A — MCQ Answers\n\n';
+  MCQ.forEach(function(q, i) {
+    var sel = answers[i];
+    var isCorrect = sel === q.answer;
+    var status = sel === undefined ? 'SKIPPED' : isCorrect ? 'CORRECT (+4)' : 'WRONG (-1)';
+    md += '**Q' + (i+1) + '.** ' + q.q + '\n';
+    md += '- **Your answer:** ' + (sel !== undefined ? String.fromCharCode(65 + sel) + '. ' + q.options[sel] : 'Unanswered') + '\n';
+    if (!isCorrect) {
+      md += '- **Correct answer:** ' + String.fromCharCode(65 + q.answer) + '. ' + q.options[q.answer] + '\n';
+    }
+    md += '- **Result:** ' + status + '\n';
+    md += '- **Explanation:** ' + q.explanation + '\n\n';
+  });
+
+  md += '---\n\n## Section B — Subjective Answers\n\n';
+  SUBJECTIVE.forEach(function(q, i) {
+    md += '### Q' + (MCQ.length + i + 1) + ' (Session ' + q.session + ', ' + q.marks + ' marks)\n\n';
+    md += '**Question:** ' + q.q + '\n\n';
+    md += '**Your Answer:**\n\n';
+    var ans = subjectiveAnswers[i];
+    md += ans && ans.trim() ? ans.trim() : '_No answer provided._';
+    md += '\n\n**Evaluation criteria:** ' + q.tips + '\n\n---\n\n';
+  });
+
+  return md;
+}
+
+function downloadMD() {
+  var md = generateMD();
+  var blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'module1-mock-answers.md';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 </script>
 </body>
