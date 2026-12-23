@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root {
-  --bg: #f0f2f6;
+  --bg: #f6f7fa;
   --surface: #ffffff;
   --navy: #1a2744;
   --navy-light: #2a3d5e;
@@ -37,9 +37,8 @@
   --skip-border: #f0c040;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1218;
+:root[data-theme="dark"] {
+    --bg:#0a0a0f;
     --surface: #1a1f2b;
     --navy: #c8d0e0;
     --navy-light: #8a95ad;
@@ -64,10 +63,9 @@
     --amber-light: #3a2e14;
     --skip-bg: #2a2510;
     --skip-border: #6a5520;
-  }
-}
+  color-scheme: dark; }
 :root[data-theme="dark"] {
-  --bg: #0f1218;
+  --bg:#0a0a0f;
   --surface: #1a1f2b;
   --navy: #c8d0e0;
   --navy-light: #8a95ad;
@@ -601,6 +599,7 @@ body {
 <meta name="robots" content="noindex, follow">
 </head>
 <body>
+<script src="https://samsm.vercel.app/assets/frame.js?v=2" data-site="module1"></script>
 
 <div id="startScreen" class="start-screen">
   <h1>Module 1 Mock Evaluation</h1>
