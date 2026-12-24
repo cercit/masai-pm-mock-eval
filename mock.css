@@ -37,7 +37,7 @@ h2 { font-size: 34px; }
 .retake-btn:hover, .next-exam-link:hover { color: var(--s-accent-ink); }
 .retake-btn:active, .next-exam-link:active { box-shadow: var(--s-in-2); transform: scale(.985); }
 .start-btn { margin-top: 40px; }
-.start-btn, .submit-btn { min-height: 56px; padding: 0 34px; background: var(--s-act); color: var(--s-act-ink); font-weight: 700; box-shadow: var(--s-up-2), inset 1.5px 1.5px 2px rgb(255 255 255 / .38), inset -2px -2px 5px rgb(0 0 0 / .16); }
+.start-btn, .submit-btn { min-height: 56px; padding: 0 34px; background: var(--s-act); color: var(--s-act-ink); font-weight: 700; box-shadow: var(--s-cast-2, var(--s-up-2)), inset 1.5px 1.5px 2px rgb(255 255 255 / .38), inset -2px -2px 5px rgb(0 0 0 / .16); }
 .start-btn:hover, .submit-btn:hover { filter: brightness(1.05); }
 .start-btn:active, .submit-btn:active { box-shadow: inset 4px 4px 9px rgb(0 0 0 / .32), inset -3px -3px 7px rgb(255 255 255 / .25); transform: scale(.985); }
 
