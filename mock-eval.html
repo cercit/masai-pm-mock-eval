@@ -1,624 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
 <meta charset="UTF-8">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Module 1 Mock Evaluation</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap">
-<style>
-:root {
-  --bg: #f6f7fa;
-  --surface: #ffffff;
-  --navy: #1a2744;
-  --navy-light: #2a3d5e;
-  --amber: #c8910a;
-  --amber-light: #f5e6c4;
-  --text: #1a2744;
-  --text-muted: #5a6577;
-  --border: #d8dce4;
-  --correct: #2d8a4e;
-  --correct-bg: #e8f5ee;
-  --incorrect: #c0392b;
-  --incorrect-bg: #fce8e6;
-  --hover: #e8ecf2;
-  --option-bg: #f7f8fa;
-  --option-selected: #e6edf8;
-  --option-border-selected: #4a7cc9;
-  --timer-bg: #1a2744;
-  --timer-text: #ffffff;
-  --section-tag: #edf0f5;
-  --section-tag-text: #5a6577;
-  --progress-track: #e0e4ea;
-  --progress-fill: #4a7cc9;
-  --input-bg: #ffffff;
-  --input-border: #d8dce4;
-  --shadow: 0 1px 3px rgba(26,39,68,0.08);
-  --skip-bg: #fff8e1;
-  --skip-border: #f0c040;
-}
-
-:root[data-theme="dark"] {
-    --bg:#0a0a0f;
-    --surface: #1a1f2b;
-    --navy: #c8d0e0;
-    --navy-light: #8a95ad;
-    --text: #e0e4ec;
-    --text-muted: #8a95ad;
-    --border: #2a3040;
-    --correct-bg: #152a1e;
-    --incorrect-bg: #2a1518;
-    --hover: #242a38;
-    --option-bg: #1e2330;
-    --option-selected: #1e2a42;
-    --option-border-selected: #5a8ad4;
-    --timer-bg: #141820;
-    --timer-text: #e0e4ec;
-    --section-tag: #1e2330;
-    --section-tag-text: #8a95ad;
-    --progress-track: #2a3040;
-    --progress-fill: #5a8ad4;
-    --input-bg: #1e2330;
-    --input-border: #2a3040;
-    --shadow: 0 1px 3px rgba(0,0,0,0.3);
-    --amber-light: #3a2e14;
-    --skip-bg: #2a2510;
-    --skip-border: #6a5520;
-  color-scheme: dark; }
-:root[data-theme="dark"] {
-  --bg:#0a0a0f;
-  --surface: #1a1f2b;
-  --navy: #c8d0e0;
-  --navy-light: #8a95ad;
-  --text: #e0e4ec;
-  --text-muted: #8a95ad;
-  --border: #2a3040;
-  --correct-bg: #152a1e;
-  --incorrect-bg: #2a1518;
-  --hover: #242a38;
-  --option-bg: #1e2330;
-  --option-selected: #1e2a42;
-  --option-border-selected: #5a8ad4;
-  --timer-bg: #141820;
-  --timer-text: #e0e4ec;
-  --section-tag: #1e2330;
-  --section-tag-text: #8a95ad;
-  --progress-track: #2a3040;
-  --progress-fill: #5a8ad4;
-  --input-bg: #1e2330;
-  --input-border: #2a3040;
-  --shadow: 0 1px 3px rgba(0,0,0,0.3);
-  --amber-light: #3a2e14;
-  --skip-bg: #2a2510;
-  --skip-border: #6a5520;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
-  min-height: 100vh;
-}
-
-.timer-bar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--timer-bg);
-  color: var(--timer-text);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 24px;
-  border-bottom: 2px solid var(--amber);
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.timer-left {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.timer-clock {
-  font-family: 'Inter', monospace;
-  font-size: 1.35rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-}
-
-.timer-clock.warning { color: var(--amber); }
-.timer-clock.danger { color: var(--incorrect); animation: pulse 1s infinite; }
-
-@keyframes pulse { 50% { opacity: 0.6; } }
-
-.timer-label {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  opacity: 0.7;
-}
-
-.progress-info {
-  font-size: 0.85rem;
-  opacity: 0.8;
-}
-
-.progress-bar-wrap {
-  width: 100%;
-  height: 3px;
-  background: var(--progress-track);
-  position: absolute;
-  bottom: 0;
-  left: 0;
-}
-
-.progress-bar-fill {
-  height: 100%;
-  background: var(--progress-fill);
-  transition: width 0.3s ease;
-  width: 0%;
-}
-
-.container {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 32px 20px 100px;
-}
-
-.exam-header {
-  text-align: center;
-  margin-bottom: 36px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--border);
-}
-
-.exam-header h1 {
-  font-family: 'DM Serif Display', Georgia, serif;
-  font-size: 1.75rem;
-  color: var(--navy);
-  margin-bottom: 6px;
-  text-wrap: balance;
-}
-
-.exam-header .subtitle {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
-
-.exam-header .exam-meta {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  margin-top: 16px;
-  flex-wrap: wrap;
-}
-
-.exam-meta span {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  background: var(--section-tag);
-  padding: 4px 12px;
-  border-radius: 4px;
-}
-
-.section-divider {
-  font-family: 'DM Serif Display', Georgia, serif;
-  font-size: 1.2rem;
-  color: var(--navy);
-  margin: 36px 0 20px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--amber);
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.section-divider .marks {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.question-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 20px 24px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow);
-  transition: border-color 0.2s;
-}
-
-.question-card.answered { border-left: 3px solid var(--correct); }
-.question-card.unanswered { border-left: 3px solid transparent; }
-.question-card.result-correct { border-left: 3px solid var(--correct); background: var(--correct-bg); }
-.question-card.result-incorrect { border-left: 3px solid var(--incorrect); background: var(--incorrect-bg); }
-.question-card.result-skipped { border-left: 3px solid var(--skip-border); background: var(--skip-bg); }
-
-.q-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 12px;
-  gap: 12px;
-}
-
-.q-number {
-  font-weight: 700;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-.q-session {
-  font-size: 0.72rem;
-  color: var(--section-tag-text);
-  background: var(--section-tag);
-  padding: 2px 8px;
-  border-radius: 3px;
-  white-space: nowrap;
-}
-
-.q-text {
-  font-size: 0.95rem;
-  line-height: 1.65;
-  margin-bottom: 16px;
-  color: var(--text);
-}
-
-.options {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.option {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 14px;
-  background: var(--option-bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.15s;
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.option:hover { background: var(--hover); }
-
-.option.selected {
-  background: var(--option-selected);
-  border-color: var(--option-border-selected);
-}
-
-.option.correct-answer {
-  background: var(--correct-bg);
-  border-color: var(--correct);
-}
-
-.option.wrong-answer {
-  background: var(--incorrect-bg);
-  border-color: var(--incorrect);
-}
-
-.option.disabled { pointer-events: none; }
-
-.option input[type="radio"] {
-  margin-top: 3px;
-  flex-shrink: 0;
-  accent-color: var(--option-border-selected);
-}
-
-.option label { cursor: pointer; flex: 1; }
-
-.result-badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 2px 10px;
-  border-radius: 3px;
-  margin-left: 8px;
-}
-
-.result-badge.correct { background: var(--correct); color: #fff; }
-.result-badge.incorrect { background: var(--incorrect); color: #fff; }
-.result-badge.skipped { background: var(--skip-border); color: #1a2744; }
-
-.explanation {
-  margin-top: 14px;
-  padding: 12px 14px;
-  background: var(--option-bg);
-  border-radius: 6px;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--text);
-  border-left: 3px solid var(--correct);
-}
-
-.explanation strong { color: var(--correct); }
-
-.subjective-area {
-  width: 100%;
-  min-height: 140px;
-  padding: 12px 14px;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  border: 1px solid var(--input-border);
-  border-radius: 6px;
-  background: var(--input-bg);
-  color: var(--text);
-  resize: vertical;
-  transition: border-color 0.2s;
-}
-
-.subjective-area:focus {
-  outline: none;
-  border-color: var(--option-border-selected);
-}
-
-.subjective-area:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-.char-count {
-  text-align: right;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin-top: 4px;
-}
-
-.submit-section {
-  text-align: center;
-  margin-top: 40px;
-  padding-top: 28px;
-  border-top: 1px solid var(--border);
-}
-
-.submit-btn {
-  font-family: 'Inter', sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  padding: 14px 48px;
-  background: var(--amber);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.submit-btn:hover { opacity: 0.9; }
-.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-.submit-warning {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-top: 10px;
-}
-
-.start-screen {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 80vh;
-  text-align: center;
-  padding: 40px 20px;
-}
-
-.start-screen h1 {
-  font-family: 'DM Serif Display', Georgia, serif;
-  font-size: 2rem;
-  color: var(--navy);
-  margin-bottom: 8px;
-  text-wrap: balance;
-}
-
-.start-screen .sub {
-  color: var(--text-muted);
-  margin-bottom: 28px;
-  font-size: 0.95rem;
-}
-
-.start-info {
-  text-align: left;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 24px;
-  max-width: 480px;
-  width: 100%;
-  margin-bottom: 28px;
-  box-shadow: var(--shadow);
-}
-
-.start-info dt {
-  font-weight: 600;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-top: 14px;
-}
-
-.start-info dt:first-child { margin-top: 0; }
-
-.start-info dd {
-  font-size: 0.95rem;
-  margin-top: 2px;
-}
-
-.start-btn {
-  font-family: 'Inter', sans-serif;
-  font-size: 1.05rem;
-  font-weight: 600;
-  padding: 14px 52px;
-  background: var(--amber);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.start-btn:hover { opacity: 0.9; }
-
-.negative-note {
-  background: var(--amber-light);
-  border-left: 3px solid var(--amber);
-  padding: 10px 14px;
-  font-size: 0.82rem;
-  color: var(--text);
-  border-radius: 0 4px 4px 0;
-  margin-bottom: 24px;
-}
-
-.hidden { display: none !important; }
-
-/* Score card */
-.score-card {
-  background: var(--surface);
-  border: 2px solid var(--amber);
-  border-radius: 12px;
-  padding: 32px;
-  text-align: center;
-  margin-bottom: 32px;
-  box-shadow: var(--shadow);
-}
-
-.score-card h2 {
-  font-family: 'DM Serif Display', Georgia, serif;
-  font-size: 1.5rem;
-  color: var(--navy);
-  margin-bottom: 20px;
-}
-
-.score-big {
-  font-size: 3.5rem;
-  font-weight: 700;
-  color: var(--navy);
-  font-variant-numeric: tabular-nums;
-}
-
-.score-big span { font-size: 1.5rem; color: var(--text-muted); }
-
-.score-row {
-  display: flex;
-  justify-content: center;
-  gap: 32px;
-  margin-top: 20px;
-  flex-wrap: wrap;
-}
-
-.score-item {
-  text-align: center;
-}
-
-.score-item .label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-}
-
-.score-item .value {
-  font-size: 1.3rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.score-item .value.green { color: var(--correct); }
-.score-item .value.red { color: var(--incorrect); }
-.score-item .value.amber { color: var(--amber); }
-
-.session-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 10px;
-  margin: 20px 0;
-}
-
-.session-chip {
-  background: var(--option-bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 10px 12px;
-  font-size: 0.82rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.session-chip .s-score {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.session-chip.strong { border-left: 3px solid var(--correct); }
-.session-chip.weak { border-left: 3px solid var(--incorrect); }
-.session-chip.ok { border-left: 3px solid var(--amber); }
-
-.sub-tip {
-  margin-top: 14px;
-  padding: 12px 14px;
-  background: var(--option-bg);
-  border-radius: 6px;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--text);
-  border-left: 3px solid var(--option-border-selected);
-}
-
-.retake-btn {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 12px 36px;
-  background: var(--navy-light);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  margin-top: 16px;
-}
-
-.retake-btn:hover { opacity: 0.9; }
-</style>
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
+<link rel="stylesheet" href="mock.css?v=50">
 <link rel="canonical" href="https://samsm.vercel.app/masai-pm-mock-eval/mock-eval.html">
 <meta name="robots" content="noindex, follow">
 </head>
 <body>
-<script src="https://samsm.vercel.app/assets/frame.js?v=2" data-site="module1"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=51" data-site="module1"></script>
 
 <div id="startScreen" class="start-screen">
+  <div class="hero">
   <h1>Module 1 Mock Evaluation</h1>
   <p class="sub">Future-Ready Product Management with Applied AI<br>iHUB DivyaSampark, IIT Roorkee</p>
   <div class="start-info">
     <dl>
-      <dt>Duration</dt>
-      <dd>90 Minutes</dd>
-      <dt>Format</dt>
-      <dd>20 Objective (MCQ) + 4 Subjective</dd>
-      <dt>Total Marks</dt>
-      <dd>100 (MCQ: 80 + Subjective: 20)</dd>
-      <dt>Negative Marking</dt>
-      <dd>MCQ only &mdash; correct +4, incorrect &minus;1</dd>
-      <dt>Syllabus</dt>
-      <dd>Sessions 1&ndash;8: PM Fundamentals, Research, MVP, Design Thinking</dd>
+      <div><dt>Duration</dt><dd>90 Minutes</dd></div>
+      <div><dt>Format</dt><dd>20 Objective (MCQ) + 4 Subjective</dd></div>
+      <div><dt>Total Marks</dt><dd>100 (MCQ: 80 + Subjective: 20)</dd></div>
+      <div><dt>Negative Marking</dt><dd>MCQ only &mdash; correct +4, incorrect &minus;1</dd></div>
+      <div><dt>Syllabus</dt><dd>Sessions 1&ndash;8: PM Fundamentals, Research, MVP, Design Thinking</dd></div>
     </dl>
   </div>
   <button class="start-btn" onclick="startExam()">Start Evaluation</button>
+  </div>
 </div>
 
 <div id="examScreen" class="hidden">
@@ -636,9 +45,9 @@ body {
       <h1>Module 1 Mock Evaluation</h1>
       <p class="subtitle">Future-Ready Product Management &middot; iHUB DivyaSampark, IIT Roorkee</p>
       <div class="exam-meta">
-        <span>20 MCQ &times; 4 marks</span>
-        <span>4 Subjective &times; 5 marks</span>
-        <span>Total: 100 marks</span>
+        <span class="s-chip">20 MCQ &times; 4 marks</span>
+        <span class="s-chip">4 Subjective &times; 5 marks</span>
+        <span class="s-chip">Total: 100 marks</span>
       </div>
     </div>
 
@@ -1093,7 +502,7 @@ function showResults() {
       optEls[q.answer].classList.add('correct-answer');
     }
 
-    headerDiv.querySelector('.q-number').appendChild(badge);
+    headerDiv.querySelector('.q-number').insertAdjacentElement('afterend', badge);
 
     var explDiv = document.createElement('div');
     explDiv.className = 'explanation';
@@ -1125,8 +534,9 @@ function showResults() {
 
   scoreCard.innerHTML =
     '<h2>Your Results</h2>' +
-    '<div class="score-big">' + mcqScore + ' <span>/ 80</span></div>' +
-    '<p style="color:var(--text-muted);font-size:0.85rem;margin-top:4px;">MCQ Score (Subjective graded separately)</p>' +
+    '<div class="s-dial"><svg class="s-dial-arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" pathLength="100" style="--p:' + (mcqScore / 80 * 100) + '"/></svg>' +
+    '<div class="s-dial-disc score-big">' + mcqScore + ' <span>/ 80</span></div></div>' +
+    '<p>MCQ Score (Subjective graded separately)</p>' +
     '<div class="score-row">' +
       '<div class="score-item"><div class="value green">' + correctCount + '</div><div class="label">Correct</div></div>' +
       '<div class="score-item"><div class="value red">' + incorrectCount + '</div><div class="label">Incorrect</div></div>' +
@@ -1145,8 +555,8 @@ function showResults() {
     8: 'Design Thinking'
   };
 
-  var sessionHTML = '<div style="margin-top:24px;text-align:left;">' +
-    '<p style="font-weight:600;font-size:0.85rem;margin-bottom:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Session-wise Breakdown</p>' +
+  var sessionHTML = '<div class="breakdown">' +
+    '<p>Session-wise Breakdown</p>' +
     '<div class="session-grid">';
 
   for (var s = 1; s <= 8; s++) {
@@ -1154,7 +564,7 @@ function showResults() {
     if (sc.total === 0) continue;
     var sPct = Math.round(sc.correct / sc.total * 100);
     var cls = sPct >= 75 ? 'strong' : sPct >= 50 ? 'ok' : 'weak';
-    sessionHTML += '<div class="session-chip ' + cls + '">' +
+    sessionHTML += '<div class="session-chip ' + cls + '" style="--p:' + sPct + '%">' +
       '<span>S' + s + ': ' + sessionNames[s] + '</span>' +
       '<span class="s-score">' + sc.correct + '/' + sc.total + '</span>' +
     '</div>';
@@ -1163,7 +573,7 @@ function showResults() {
   sessionHTML += '</div></div>';
   scoreCard.innerHTML += sessionHTML;
 
-  scoreCard.innerHTML += '<button class="retake-btn" onclick="location.reload()">Retake Evaluation</button>';
+  scoreCard.innerHTML += '<div class="actions"><button class="retake-btn" onclick="location.reload()">Retake Evaluation</button></div>';
 
   var container = document.querySelector('.container');
   var header = container.querySelector('.exam-header');
